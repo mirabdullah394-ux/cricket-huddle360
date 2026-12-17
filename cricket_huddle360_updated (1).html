@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cricket Huddle360 — cricket news, PSL updates, match stories and player stats.">
+  <title>Cricket Huddle360 | Your Cricket World</title>
+  <style>
+    :root {
+      --bg: #07120f;
+      --panel: #101f1a;
+      --panel-2: #152821;
+      --line: rgba(210, 239, 222, .12);
+      --text: #f2f8f3;
+      --muted: #9db2a5;
+      --green: #b7f34a;
+      --green-dark: #243b1b;
+      --orange: #ff9d4d;
+      --radius: 20px;
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(80,145,73,.17), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--green), #4ba76a, var(--orange)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7,18,15,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      color: #10200c; font-weight: 1000; font-size: 20px; letter-spacing: -2px;
+      background: linear-gradient(145deg, #d9ff7b, #80d93f);
+      box-shadow: 0 7px 22px rgba(183,243,74,.2);
+    }
+    .brand-name { font-weight: 900; letter-spacing: -.7px; font-size: 18px; line-height: 1.1; }
+    .brand-tag { color: var(--muted); font-size: 10px; letter-spacing: 2px; font-weight: 800; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #c2d1c7; font-size: 14px; font-weight: 650; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-cta, .primary-btn {
+      border: 0; border-radius: 999px; padding: 11px 17px; background: var(--green);
+      color: #14210e; font-weight: 850; box-shadow: 0 8px 24px rgba(183,243,74,.13);
+    }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 12px; padding: 8px 11px; }
+    .ticker { background: #0d1d16; border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: flex; gap: 16px; align-items: center; min-height: 42px; overflow: hidden; white-space: nowrap; font-size: 12px; }
+    .live-label { color: #10200c; background: var(--green); border-radius: 5px; padding: 3px 7px; font-weight: 950; letter-spacing: 1px; }
+    .ticker-text { color: #c4d2c9; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-text b { color: var(--green); margin-right: 8px; }
+    .hero { padding: 58px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: stretch; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: .99; letter-spacing: -3px; margin: 16px 0 18px; max-width: 680px; }
+    h1 span { color: var(--green); }
+    .hero-copy { color: #afc1b5; max-width: 570px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .secondary-btn { border: 1px solid var(--line); border-radius: 999px; padding: 10px 17px; color: #e6f0e8; background: rgba(255,255,255,.03); font-weight: 750; }
+    .hero-card {
+      min-height: 300px; border: 1px solid rgba(183,243,74,.2); border-radius: 26px; padding: 24px;
+      background:
+        linear-gradient(145deg, rgba(183,243,74,.12), transparent 55%),
+        linear-gradient(160deg, #1b3427, #0c1914 78%);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative;
+    }
+    .hero-card:after { content: "360°"; position: absolute; right: -14px; bottom: 22px; font-size: 112px; font-weight: 1000; color: rgba(183,243,74,.07); letter-spacing: -10px; }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); color: #d6e3d9; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+    .big-ball { width: 94px; height: 94px; border-radius: 50%; margin: 12px auto 4px; display: grid; place-items: center; font-size: 45px; background: radial-gradient(circle at 30% 25%, #f5ffcf, #9bdc45 65%, #477c2b); box-shadow: 0 15px 40px rgba(0,0,0,.3); }
+    .hero-card h2 { font-size: 26px; margin: 5px 0; letter-spacing: -.8px; }
+    .hero-card p { color: var(--muted); margin: 0; font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 22px; }
+    .stat { background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 16px; padding: 15px; }
+    .stat strong { display: block; color: var(--green); font-size: 24px; letter-spacing: -1px; }
+    .stat span { color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 1px; }
+    section { padding: 28px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+    .section-head h2 { font-size: 27px; margin: 5px 0 0; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 13px; }
+
+    /* Cricket Huddle360 live score centre */
+    .score-controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin:0 0 16px}
+    .score-controls input,.score-controls select{min-width:0;width:100%;background:#0b1913;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+    .score-controls input:focus,.score-controls select:focus{border-color:var(--green)}
+    .score-action{border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#14210e;font-weight:900}
+    .score-status{color:var(--muted);font-size:12px;margin:8px 0 16px;min-height:18px}
+    .score-status.error{color:#ff9b8f}.score-status.good{color:var(--green)}
+    .score-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+    .score-tab{border:1px solid var(--line);border-radius:999px;background:transparent;color:#c6d5cb;padding:8px 13px;font-size:12px;font-weight:850}
+    .score-tab.active{background:var(--green);color:#14210e;border-color:var(--green)}
+    .score-panel{border:1px solid var(--line);background:linear-gradient(145deg,#14251d,#0d1914);border-radius:18px;padding:17px;margin-bottom:14px;overflow:hidden}
+    .score-panel h3{font-size:16px;margin:0 0 12px}
+    .live-match{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+    .live-match:first-child{border-top:0;padding-top:0}
+    .live-match small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .live-score{font-weight:950;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+    .live-badge{display:inline-block;color:#15210e;background:var(--green);border-radius:5px;padding:3px 7px;font-size:9px;font-weight:950;letter-spacing:1px;margin-bottom:5px}
+    .data-table-wrap{overflow-x:auto}
+    .data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+    .data-table th,.data-table td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}
+    .data-table th{color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+    .data-table td{color:#dce8df}
+    .data-table tr:last-child td{border-bottom:0}
+    .innings-title{color:var(--green);font-weight:900;font-size:13px;margin:16px 0 7px}
+    .fixture-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
+    .fixture-row:first-child{border-top:0}
+    .fixture-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .api-help{font-size:11px;color:#9db2a5;line-height:1.6;margin-top:10px}
+    .api-help a{color:var(--green);text-decoration:underline}
+    .score-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:13px}
+    .score-select{background:#0b1913;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%;margin-bottom:10px}
+    @media(max-width:560px){.score-controls{grid-template-columns:1fr}.live-match{grid-template-columns:1fr}.live-score{text-align:left}.fixture-row{flex-direction:column;gap:4px}}
+
+    .score-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .score-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px; }
+    .score-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .teams { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin: 15px 0 10px; }
+    .team { display: flex; align-items: center; gap: 10px; font-weight: 850; }
+    .flag { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--panel-2); }
+    .score { font-weight: 900; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .score-note { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .demo-note { color: #83998b; font-size: 11px; margin-top: 10px; }
+    .content-grid { display: grid; grid-template-columns: 1.6fr .8fr; gap: 18px; align-items: start; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { border: 1px solid var(--line); color: #b9c9bf; background: transparent; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; }
+    .tab.active { background: var(--green); border-color: var(--green); color: #14210e; }
+    .search { width: min(220px,100%); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; outline: none; }
+    .search:focus { border-color: var(--green); }
+    .news-list { display: grid; gap: 13px; }
+    .news-card { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px; border: 1px solid var(--line); background: linear-gradient(120deg, var(--panel), #0c1914); border-radius: 18px; transition: transform .2s, border-color .2s; }
+    .news-card:hover { transform: translateY(-2px); border-color: rgba(183,243,74,.35); }
+    .news-art { min-height: 112px; border-radius: 13px; display: grid; place-items: center; font-size: 37px; background: radial-gradient(circle at 30% 20%, #416c3e, #172d21 70%); }
+    .news-card:nth-child(2) .news-art { background: radial-gradient(circle at 30% 20%, #77513b, #30231c 70%); }
+    .news-card:nth-child(3) .news-art { background: radial-gradient(circle at 30% 20%, #355d78, #172634 70%); }
+    .news-card:nth-child(4) .news-art { background: radial-gradient(circle at 30% 20%, #655b91, #242039 70%); }
+    .news-category { color: var(--green); font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
+    .news-card h3 { font-size: 16px; line-height: 1.3; margin: 5px 0 7px; }
+    .news-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .news-foot { color: #82988a; font-size: 10px; margin-top: 9px; }
+    .side-panel { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 19px; margin-bottom: 14px; }
+    .side-panel h3 { margin: 0 0 14px; font-size: 16px; }
+    .quick-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); color: #c2d1c7; font-size: 13px; }
+    .quick-link span:last-child { color: var(--green); }
+    .player { display: flex; gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .player-icon { width: 38px; height: 38px; display: grid; place-items: center; background: var(--panel-2); border-radius: 12px; }
+    .player b { display: block; font-size: 13px; }
+    .player small { color: var(--muted); font-size: 11px; }
+    .newsletter { background: linear-gradient(135deg, #243d20, #12241a); border: 1px solid rgba(183,243,74,.25); border-radius: var(--radius); padding: 20px; }
+    .newsletter h3 { margin: 0 0 7px; font-size: 18px; }
+    .newsletter p { color: #b5c8b8; font-size: 12px; margin: 0 0 14px; }
+    .newsletter form { display: flex; gap: 7px; }
+    .newsletter input { min-width: 0; width: 100%; background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 10px; color: white; padding: 10px; outline: none; }
+    .newsletter button { border: 0; background: var(--green); color: #14210e; border-radius: 10px; padding: 0 13px; font-weight: 900; }
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-row a { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: #c7d6cc; font-size: 12px; font-weight: 800; }
+    footer { border-top: 1px solid var(--line); margin-top: 38px; padding: 26px 0 35px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; padding: 24px; text-align: center; }
+    @media (max-width: 780px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px; background: #0b1913; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .hero { padding-top: 38px; }
+      .hero-grid, .content-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 250px; }
+      .score-grid { grid-template-columns: 1fr; }
+      .side-column { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+      .newsletter { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 26px, 1120px); }
+      .brand-name { font-size: 16px; }
+      h1 { letter-spacing: -2px; }
+      .stats { gap: 7px; }
+      .stat { padding: 12px 9px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 9px; }
+      .news-card { grid-template-columns: 82px 1fr; gap: 11px; padding: 11px; }
+      .news-art { min-height: 94px; font-size: 29px; }
+      .news-card h3 { font-size: 14px; }
+      .side-column { display: block; }
+      .section-head h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Cricket Huddle360 home">
+        <div class="brand-mark">CH</div>
+        <div>
+          <div class="brand-name">CRICKET HUDDLE360</div>
+          <div class="brand-tag">YOUR CRICKET WORLD</div>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#scores">Scores</a>
+        <a href="#news">Latest News</a>
+        <a href="#players">Players</a>
+        <a href="#community">Community</a>
+      </nav>
+      <a class="nav-cta" href="#news">Explore cricket ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="wrap ticker-inner">
+      <span class="live-label">HUDDLE FEED</span>
+      <div class="ticker-text"><b>WELCOME</b> Your daily huddle for cricket news, PSL stories, player performances and match-day discussion.</div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">The game. The stories. The stats.</div>
+          <h1>Every angle of<br>the game. <span>One huddle.</span></h1>
+          <p class="hero-copy">Welcome to Cricket Huddle360 — your home for cricket updates, PSL buzz, player stories and the numbers behind every performance.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#news">Explore latest updates ↗</a>
+            <a class="secondary-btn" href="#scores">View score centre</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>360°</strong><span>Cricket coverage</span></div>
+            <div class="stat"><strong>24/7</strong><span>Fan energy</span></div>
+            <div class="stat"><strong>🏏</strong><span>One game</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-top">
+            <span class="pill">🏏 THE CRICKET HUDDLE</span>
+            <span class="pill"><span class="dot"></span> FAN ZONE</span>
+          </div>
+          <div style="text-align:center; position:relative; z-index:1">
+            <div class="big-ball">🏏</div>
+            <h2>Feel every moment.</h2>
+            <p>News • Scores • Players • Passion</p>
+          </div>
+          <div class="card-top" style="position:relative;z-index:1">
+            <span class="pill">EST. FOR CRICKET FANS</span>
+            <span style="color:var(--green);font-size:12px;font-weight:900">LET'S PLAY ↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scores">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Match centre</div><h2>Live cricket scoreboard</h2></div>
+          <p id="scoreUpdated">Connect a cricket data feed</p>
+        </div>
+
+        <div class="score-panel">
+          <h3>🔌 Connect your cricket data API</h3>
+          <div class="score-controls">
+            <input id="cricketApiKey" type="password" autocomplete="off" placeholder="Paste your OpenCricket API key (oc_live_…)" aria-label="Cricket API key">
+            <button class="score-action" id="connectCricketApi">Connect &amp; load</button>
+          </div>
+          <div class="api-help">
+            This website is a static HTML site. The key is used only in this browser tab and is not saved by this page.
+            For a public production website, connect the API through a server-side function so visitors cannot view your key.
+            API provider: <a href="https://opencricketapi.com/docs" target="_blank" rel="noopener">OpenCricket API documentation</a>.
+            Live scores and upcoming fixtures require its Developer plan; scorecards and competition standings are available on Starter.
+          </div>
+          <div id="cricketApiStatus" class="score-status" role="status" aria-live="polite">Enter your API key to load match data. No sample scores are presented as live.</div>
+        </div>
+
+        <div class="score-tabs" role="tablist" aria-label="Score centre sections">
+          <button class="score-tab active" data-score-tab="live" role="tab" aria-selected="true">🔴 Live scores</button>
+          <button class="score-tab" data-score-tab="scorecard" role="tab" aria-selected="false">Full scorecard</button>
+          <button class="score-tab" data-score-tab="points" role="tab" aria-selected="false">PSL points table</button>
+          <button class="score-tab" data-score-tab="fixtures" role="tab" aria-selected="false">Upcoming fixtures</button>
+        </div>
+
+        <div id="scoreLive" class="score-view">
+          <div class="score-panel"><h3>🔴 Matches in progress</h3><div id="liveMatches"><div class="score-empty">Live matches will appear here after you connect the API.</div></div></div>
+        </div>
+
+        <div id="scoreScorecard" class="score-view" hidden>
+          <div class="score-panel">
+            <h3>🏏 Full batting &amp; bowling scorecard</h3>
+            <select id="scorecardMatchSelect" class="score-select" aria-label="Choose a match for scorecard">
+              <option value="">Connect the API to load matches</option>
+            </select>
+            <button class="score-action" id="loadScorecard">Load full scorecard</button>
+            <div id="fullScorecard" style="margin-top:15px"><div class="score-empty">Choose a match to view batting, bowling, extras and fall of wickets.</div></div>
+          </div>
+        </div>
+
+        <div id="scorePoints" class="score-view" hidden>
+          <div class="score-panel">
+            <h3>🏆 PSL points table</h3>
+            <div class="score-controls">
+              <input id="pslCompetitionId" value="" placeholder="PSL competition ID" aria-label="PSL competition ID">
+              <button class="score-action" id="findPslCompetition">Find PSL</button>
+            </div>
+            <button class="score-action" id="loadPslTable" style="margin-top:8px">Load points table</button>
+            <div class="api-help">If the default competition ID is not recognised, search for “Pakistan Super League” in your API dashboard and enter its exact competition ID here.</div>
+            <div id="pslTable" style="margin-top:14px"><div class="score-empty">Connect the API, then load the PSL standings.</div></div>
+          </div>
+        </div>
+
+        <div id="scoreFixtures" class="score-view" hidden>
+          <div class="score-panel"><h3>📅 Upcoming match fixtures</h3><div id="upcomingFixtures"><div class="score-empty">Upcoming fixtures will appear here after you connect the API.</div></div></div>
+        </div>
+        <div class="demo-note">Live refresh runs every 30 seconds while this page is open. Data availability depends on the provider's coverage and API plan.</div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">From the boundary</div><h2>Latest cricket huddle</h2></div>
+          <p>Browse stories by category</p>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="toolbar">
+              <div class="tabs" role="group" aria-label="Filter news">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="psl">PSL</button>
+                <button class="tab" data-filter="international">International</button>
+                <button class="tab" data-filter="players">Players</button>
+              </div>
+              <input class="search" id="searchInput" type="search" placeholder="Search stories…" aria-label="Search stories">
+            </div>
+            <div class="news-list" id="newsList">
+              <article class="news-card" data-category="psl">
+                <div class="news-art">🏆</div>
+                <div>
+                  <div class="news-category">PSL WATCH</div>
+                  <h3>PSL season watch: teams, signings and stories to follow</h3>
+                  <p>Keep an eye on squad news, team combinations and the big talking points ahead of the tournament.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="players">
+                <div class="news-art">🏏</div>
+                <div>
+                  <div class="news-category">PLAYER FOCUS</div>
+                  <h3>Player watch: the numbers behind a match-winning innings</h3>
+                  <p>Runs, strike rate, boundaries and consistency — explore the details behind a batter's performance.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="international">
+                <div class="news-art">🌍</div>
+                <div>
+                  <div class="news-category">INTERNATIONAL</div>
+                  <h3>International cricket: fixtures and series to look forward to</h3>
+                  <p>Follow the major teams, upcoming contests and key moments from cricket around the world.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="psl">
+                <div class="news-art">📊</div>
+                <div>
+                  <div class="news-category">STATS CORNER</div>
+                  <h3>Cricket stats explained: average, economy and strike rate</h3>
+                  <p>A quick guide to the numbers fans use to understand batting and bowling performances.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+            </div>
+            <div class="empty" id="emptyState" hidden>No stories match your search. Try another keyword.</div>
+          </div>
+
+          <aside class="side-column">
+            <div class="side-panel" id="players">
+              <h3>⭐ Players to follow</h3>
+              <div class="player"><div class="player-icon">🏏</div><div><b>Babar Azam</b><small>Batting · Pakistan</small></div></div>
+              <div class="player"><div class="player-icon">⚡</div><div><b>Shaheen Afridi</b><small>Bowling · Pakistan</small></div></div>
+              <div class="player"><div class="player-icon">🔥</div><div><b>Kusal Mendis</b><small>Batting · Sri Lanka</small></div></div>
+              <p class="demo-note">Example player list — edit names and details as needed.</p>
+            </div>
+            <div class="side-panel">
+              <h3>⚡ Quick huddle</h3>
+              <a class="quick-link" href="#scores"><span>Match centre</span><span>↗</span></a>
+              <a class="quick-link" href="#news"><span>PSL updates</span><span>↗</span></a>
+              <a class="quick-link" href="#community"><span>Join the community</span><span>↗</span></a>
+            </div>
+            <div class="newsletter" id="community">
+              <h3>Join the huddle.</h3>
+              <p>Get ready for cricket conversations, updates and fan stories. This demo form shows a local confirmation only.</p>
+              <form id="subscribeForm">
+                <input type="email" id="emailInput" placeholder="Your email address" aria-label="Your email address" required>
+                <button type="submit">Join</button>
+              </form>
+              <div id="formMessage" class="demo-note" aria-live="polite"></div>
+            </div>
+            <div class="side-panel">
+              <h3>Follow the conversation</h3>
+              <div class="social-row">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Facebook">Facebook</a>
+                <a href="#" aria-label="YouTube">YouTube</a>
+              </div>
+              <p class="demo-note">Replace the # links with your real social profile URLs.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong style="color:var(--text)">CRICKET HUDDLE360</strong><br>Your cricket world, from every angle.</div>
+      <div>© <span id="year"></span> Cricket Huddle360. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+
+    // Cricket score centre — OpenCricket API adapter
+    const API_BASE = 'https://opencricketapi.com/v1';
+    let cricketKey = '';
+    let liveRefreshTimer = null;
+    let availableMatches = [];
+
+    const apiStatus = document.getElementById('cricketApiStatus');
+    function setApiStatus(message, type='') {
+      apiStatus.textContent = message;
+      apiStatus.className = 'score-status' + (type ? ' ' + type : '');
+    }
+    async function cricketGet(path) {
+      if (!cricketKey) throw new Error('Please enter your API key first.');
+      const response = await fetch(API_BASE + path, {
+        headers: { 'Authorization': 'Bearer ' + cricketKey, 'Accept': 'application/json' }
+      });
+      let body = {};
+      try { body = await response.json(); } catch (_) {}
+      if (!response.ok) {
+        const message = body?.error?.message || body?.error?.code || ('HTTP ' + response.status);
+        throw new Error(message + (response.status === 403 ? ' — check your API plan.' : ''));
+      }
+      return body;
+    }
+    function safeText(value) {
+      return String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function dataArray(payload) {
+      if (Array.isArray(payload?.data)) return payload.data;
+      if (Array.isArray(payload?.data?.results)) return payload.data.results;
+      if (Array.isArray(payload?.results)) return payload.results;
+      return [];
+    }
+    function scoreLine(match) {
+      const innings = Array.isArray(match?.innings) ? match.innings : [];
+      if (innings.length) return innings.map(i => {
+        const t = i.total || i.score || {};
+        const team = i.team || i.team_name || '';
+        const runs = t.runs ?? i.runs ?? '—';
+        const wickets = t.wickets ?? i.wickets;
+        const overs = t.overs ?? i.overs;
+        return `${team ? team + ': ' : ''}${runs}${wickets != null ? '/' + wickets : ''}${overs != null ? ' (' + overs + ')' : ''}`;
+      }).join(' · ');
+      if (Array.isArray(match?.teams)) return match.teams.map(t => `${t.name || t.team || 'Team'} ${t.score || ''}`).join(' · ');
+      return 'Score details not supplied yet';
+    }
+    function matchName(m) {
+      if (m?.name) return m.name;
+      const teams = (m?.teams || []).map(t => t.name || t).filter(Boolean);
+      return teams.join(' vs ') || 'Cricket match';
+    }
+    function renderLiveMatches(matches) {
+      const host = document.getElementById('liveMatches');
+      if (!matches.length) {
+        host.innerHTML = '<div class="score-empty">No live matches were returned by the data provider right now.</div>';
+        return;
+      }
+      host.innerHTML = matches.map(m => `
+        <article class="live-match">
+          <div><span class="live-badge">LIVE</span><strong>${safeText(matchName(m))}</strong>
+            <small>${safeText(m.competition?.name || m.event_name || m.format || 'Cricket')} · ${safeText(m.venue?.name || m.venue || m.status || '')}</small>
+            <small>${safeText(m.status || m.result || 'In progress')}</small></div>
+          <div class="live-score">${safeText(scoreLine(m))}</div>
+        </article>`).join('');
+    }
+    function renderFixtures(fixtures) {
+      const host = document.getElementById('upcomingFixtures');
+      if (!fixtures.length) {
+        host.innerHTML = '<div class="score-empty">No upcoming fixtures were returned for the available date range.</div>';
+        return;
+      }
+      host.innerHTML = fixtures.map(m => `
+        <div class="fixture-row">
+          <div><strong>${safeText(matchName(m))}</strong><small>${safeText(m.competition?.name || m.event_name || m.format || 'Cricket')} · ${safeText(m.venue?.name || m.venue || 'Venue TBC')}</small></div>
+          <div>${safeText(m.date || m.start_time || m.start_at || '')}</div>
+        </div>`).join('');
+    }
+    function renderGenericTable(rows, host, preferredColumns) {
+      if (!Array.isArray(rows) || !rows.length) {
+        host.innerHTML = '<div class="score-empty">No table data was returned for this competition.</div>';
+        return;
+      }
+      const keys = preferredColumns.filter(k => rows.some(row => row[k] !== undefined));
+      const columns = keys.length ? keys : Object.keys(rows[0]).filter(k => typeof rows[0][k] !== 'object').slice(0, 9);
+      host.innerHTML = '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+        columns.map(k => `<th>${safeText(k.replaceAll('_',' '))}</th>`).join('') +
+        '</tr></thead><tbody>' + rows.map(row => '<tr>' +
+        columns.map(k => `<td>${safeText(row[k])}</td>`).join('') +
+        '</tr>').join('') + '</tbody></table></div>';
+    }
+    function renderScorecard(payload) {
+      const host = document.getElementById('fullScorecard');
+      const data = payload?.data;
+      const innings = Array.isArray(data) ? data : (Array.isArray(data?.innings) ? data.innings : []);
+      if (!innings.length) {
+        host.innerHTML = '<div class="score-empty">The provider returned no scorecard innings for this match. It may not have started, or detailed data may not be available.</div>';
+        return;
+      }
+      host.innerHTML = innings.map((inn, idx) => {
+        const title = inn.team || inn.batting_team || inn.name || `Innings ${idx+1}`;
+        const total = inn.total || {};
+        const batting = inn.batting || inn.batsmen || inn.batters || [];
+        const bowling = inn.bowling || inn.bowlers || [];
+        const table = (rows, cols) => Array.isArray(rows) && rows.length
+          ? '<div class="data-table-wrap"><table class="data-table"><thead><tr>' + cols.map(c=>`<th>${safeText(c[1])}</th>`).join('') +
+            '</tr></thead><tbody>' + rows.map(r=>'<tr>'+cols.map(c=>`<td>${safeText(c[0].split('.').reduce((o,k)=>o?.[k],r))}</td>`).join('')+'</tr>').join('') + '</tbody></table></div>'
+          : '<div class="api-help">No detail supplied for this section.</div>';
+        const batCols = [['player.name','Batter'],['name','Player'],['runs','R'],['balls','B'],['fours','4s'],['sixes','6s'],['strike_rate','SR'],['dismissal','Dismissal']];
+        const bowlCols = [['player.name','Bowler'],['name','Bowler'],['overs','O'],['maidens','M'],['runs','R'],['wickets','W'],['economy','Econ']];
+        const chooseCols = (rows, cols) => cols.filter(c => rows.some(r => c[0].split('.').reduce((o,k)=>o?.[k],r) !== undefined)).filter((c,i,a)=>a.findIndex(x=>x[1]===c[1])===i);
+        return `<div class="innings-title">${safeText(title)} ${total.runs != null ? '— '+safeText(total.runs)+'/'+safeText(total.wickets ?? 0)+' ('+safeText(total.overs ?? '')+')' : ''}</div>
+          <h4>Batting</h4>${table(batting,chooseCols(batting,batCols))}
+          <h4>Bowling</h4>${table(bowling,chooseCols(bowling,bowlCols))}
+          ${inn.extras ? `<p class="api-help">Extras: ${safeText(JSON.stringify(inn.extras))}</p>` : ''}
+          ${Array.isArray(inn.fall_of_wickets) ? `<p class="api-help">Fall of wickets: ${safeText(inn.fall_of_wickets.map(x=>typeof x==='object'?JSON.stringify(x):x).join(', '))}</p>` : ''}`;
+      }).join('');
+    }
+    async function loadLive() {
+      const payload = await cricketGet('/live');
+      const matches = dataArray(payload);
+      renderLiveMatches(matches);
+      populateMatchSelect([...matches, ...availableMatches]);
+      document.getElementById('scoreUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      setApiStatus(`Connected. ${matches.length} live match(es) loaded.`, 'good');
+      return matches;
+    }
+    async function loadFixtures() {
+      const from = new Date().toISOString().slice(0,10);
+      const toDate = new Date(Date.now() + 14*86400000).toISOString().slice(0,10);
+      const payload = await cricketGet(`/fixtures?from=${from}&to=${toDate}`);
+      const fixtures = dataArray(payload);
+      availableMatches = fixtures;
+      renderFixtures(fixtures);
+      const livePayload = await cricketGet('/live');
+      populateMatchSelect([...dataArray(livePayload), ...fixtures]);
+    }
+    function populateMatchSelect(matches) {
+      const select = document.getElementById('scorecardMatchSelect');
+      select.innerHTML = '<option value="">Choose a match</option>' + matches.map(m =>
+        `<option value="${safeText(m.id || '')}">${safeText(matchName(m))} — ${safeText(m.date || '')}</option>`).join('');
+    }
+    async function connectCricket() {
+      cricketKey = document.getElementById('cricketApiKey').value.trim();
+      if (!cricketKey) { setApiStatus('Paste your API key first.', 'error'); return; }
+      clearInterval(liveRefreshTimer);
+      setApiStatus('Connecting to the cricket data provider…');
+      try {
+        const matches = await loadLive();
+        await loadFixtures();
+        liveRefreshTimer = setInterval(async () => {
+          try { await loadLive(); } catch (err) { setApiStatus('Live refresh: ' + err.message, 'error'); }
+        }, 30000);
+      } catch (err) {
+        setApiStatus('Could not load cricket data: ' + err.message, 'error');
+      }
+    }
+    document.getElementById('connectCricketApi').addEventListener('click', connectCricket);
+    document.getElementById('loadScorecard').addEventListener('click', async () => {
+      const id = document.getElementById('scorecardMatchSelect').value;
+      if (!id) { document.getElementById('fullScorecard').innerHTML = '<div class="score-empty">Select a match first. Upcoming fixtures populate this list.</div>'; return; }
+      const host = document.getElementById('fullScorecard');
+      host.innerHTML = '<div class="score-empty">Loading scorecard…</div>';
+      try { renderScorecard(await cricketGet(`/matches/${encodeURIComponent(id)}/scorecard`)); }
+      catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}</div>`; }
+    });
+
+    document.getElementById('findPslCompetition').addEventListener('click', async () => {
+      const host = document.getElementById('pslTable');
+      host.innerHTML = '<div class="score-empty">Searching competitions…</div>';
+      try {
+        const payload = await cricketGet('/search?q=Pakistan%20Super%20League&type=competition&limit=10');
+        const found = dataArray(payload);
+        const psl = found.find(x => /pakistan super league|\bpsl\b/i.test(x.name || x.title || '')) || found[0];
+        if (!psl?.id) throw new Error('No PSL competition was found. Check the provider coverage or enter its ID manually.');
+        document.getElementById('pslCompetitionId').value = psl.id;
+        host.innerHTML = `<div class="score-empty">Found: ${safeText(psl.name || psl.title)}. Now select “Load points table”.</div>`;
+      } catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}</div>`; }
+    });
+
+    document.getElementById('loadPslTable').addEventListener('click', async () => {
+      const id = document.getElementById('pslCompetitionId').value.trim();
+      const host = document.getElementById('pslTable');
+      if (!id) { host.innerHTML = '<div class="score-empty">Enter the PSL competition ID.</div>'; return; }
+      host.innerHTML = '<div class="score-empty">Loading PSL standings…</div>';
+      try {
+        const payload = await cricketGet(`/competitions/${encodeURIComponent(id)}/standings`);
+        const rows = dataArray(payload);
+        renderGenericTable(rows, host, ['position','rank','team','played','won','lost','no_result','points','net_run_rate']);
+      } catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}. Verify the competition ID and your API access.</div>`; }
+    });
+    document.querySelectorAll('[data-score-tab]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-score-tab]').forEach(b => {
+          b.classList.toggle('active', b === button);
+          b.setAttribute('aria-selected', String(b === button));
+        });
+        document.querySelectorAll('.score-view').forEach(panel => panel.hidden = panel.id !== 'score' + button.dataset.scoreTab[0].toUpperCase() + button.dataset.scoreTab.slice(1));
+      });
+    });
+
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // News category filters and search work together
+    let activeFilter = 'all';
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const searchInput = document.getElementById('searchInput');
+    const newsCards = [...document.querySelectorAll('.news-card')];
+    const emptyState = document.getElementById('emptyState');
+
+    function updateNews() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      newsCards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesText = card.textContent.toLowerCase().includes(term);
+        const show = matchesCategory && matchesText;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+      emptyState.hidden = visibleCount !== 0;
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        activeFilter = button.dataset.filter;
+        updateNews();
+      });
+    });
+    searchInput.addEventListener('input', updateNews);
+
+    // Demo-only newsletter confirmation. Connect a mailing-list service to collect emails.
+    document.getElementById('subscribeForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      document.getElementById('formMessage').textContent =
+        `Thanks! The form works as a demo, but ${email} has not been saved to a mailing list.`;
+      event.target.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
