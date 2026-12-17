@@ -269,63 +269,24 @@
       <div class="wrap">
         <div class="section-head">
           <div><div class="eyebrow">Match centre</div><h2>Live cricket scoreboard</h2></div>
-          <p id="scoreUpdated">Connect a cricket data feed</p>
+          <p id="scoreUpdated">Latest matches</p>
         </div>
 
-        <div class="score-panel">
-          <h3>🔌 Connect your cricket data API</h3>
-          <div class="score-controls">
-            <input id="cricketApiKey" type="password" autocomplete="off" placeholder="Paste your OpenCricket API key (oc_live_…)" aria-label="Cricket API key">
-            <button class="score-action" id="connectCricketApi">Connect &amp; load</button>
-          </div>
-          <div class="api-help">
-            This website is a static HTML site. The key is used only in this browser tab and is not saved by this page.
-            For a public production website, connect the API through a server-side function so visitors cannot view your key.
-            API provider: <a href="https://opencricketapi.com/docs" target="_blank" rel="noopener">OpenCricket API documentation</a>.
-            Live scores and upcoming fixtures require its Developer plan; scorecards and competition standings are available on Starter.
-          </div>
-          <div id="cricketApiStatus" class="score-status" role="status" aria-live="polite">Enter your API key to load match data. No sample scores are presented as live.</div>
-        </div>
+        <div id="cricketApiStatus" class="score-status" role="status">Loading scores…</div>
 
         <div class="score-tabs" role="tablist" aria-label="Score centre sections">
           <button class="score-tab active" data-score-tab="live" role="tab" aria-selected="true">🔴 Live scores</button>
-          <button class="score-tab" data-score-tab="scorecard" role="tab" aria-selected="false">Full scorecard</button>
-          <button class="score-tab" data-score-tab="points" role="tab" aria-selected="false">PSL points table</button>
-          <button class="score-tab" data-score-tab="fixtures" role="tab" aria-selected="false">Upcoming fixtures</button>
+          <button class="score-tab" data-score-tab="fixtures" role="tab" aria-selected="false">Results &amp; upcoming</button>
         </div>
 
         <div id="scoreLive" class="score-view">
-          <div class="score-panel"><h3>🔴 Matches in progress</h3><div id="liveMatches"><div class="score-empty">Live matches will appear here after you connect the API.</div></div></div>
-        </div>
-
-        <div id="scoreScorecard" class="score-view" hidden>
-          <div class="score-panel">
-            <h3>🏏 Full batting &amp; bowling scorecard</h3>
-            <select id="scorecardMatchSelect" class="score-select" aria-label="Choose a match for scorecard">
-              <option value="">Connect the API to load matches</option>
-            </select>
-            <button class="score-action" id="loadScorecard">Load full scorecard</button>
-            <div id="fullScorecard" style="margin-top:15px"><div class="score-empty">Choose a match to view batting, bowling, extras and fall of wickets.</div></div>
-          </div>
-        </div>
-
-        <div id="scorePoints" class="score-view" hidden>
-          <div class="score-panel">
-            <h3>🏆 PSL points table</h3>
-            <div class="score-controls">
-              <input id="pslCompetitionId" value="" placeholder="PSL competition ID" aria-label="PSL competition ID">
-              <button class="score-action" id="findPslCompetition">Find PSL</button>
-            </div>
-            <button class="score-action" id="loadPslTable" style="margin-top:8px">Load points table</button>
-            <div class="api-help">If the default competition ID is not recognised, search for “Pakistan Super League” in your API dashboard and enter its exact competition ID here.</div>
-            <div id="pslTable" style="margin-top:14px"><div class="score-empty">Connect the API, then load the PSL standings.</div></div>
-          </div>
+          <div class="score-panel"><h3>🔴 Matches in progress</h3><div id="liveMatches"><div class="score-empty">Loading…</div></div></div>
         </div>
 
         <div id="scoreFixtures" class="score-view" hidden>
-          <div class="score-panel"><h3>📅 Upcoming match fixtures</h3><div id="upcomingFixtures"><div class="score-empty">Upcoming fixtures will appear here after you connect the API.</div></div></div>
+          <div class="score-panel"><h3>📅 Results and upcoming matches</h3><div id="upcomingFixtures"><div class="score-empty">Loading…</div></div></div>
         </div>
-        <div class="demo-note">Live refresh runs every 30 seconds while this page is open. Data availability depends on the provider's coverage and API plan.</div>
+        <div class="demo-note">Scores refresh about every 15 minutes. Data: CricketData.org.</div>
       </div>
     </section>
 
@@ -347,6 +308,15 @@
               <input class="search" id="searchInput" type="search" placeholder="Search stories…" aria-label="Search stories">
             </div>
             <div class="news-list" id="newsList">
+              <article class="news-card" data-category="psl">
+                <div class="news-art">🏏</div>
+                <div>
+                  <div class="news-category">PSL WATCH</div>
+                  <h3>IPL bhi gaya, PSL bhi gaya? Marco Jansen mushkil mein</h3>
+                  <p>Jansen ne 30 November ko IPL chhorne ka elaan kiya. Reports ke mutabiq Cricket South Africa ne PSL ke liye NOC dene se inkaar kar diya hai. BCCI ne un par IPL ke darwaze hamesha ke liye band karne ka elaan kiya hai.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · 18 DECEMBER 2026</div>
+                </div>
+              </article>
               <article class="news-card" data-category="psl">
                 <div class="news-art">🏆</div>
                 <div>
@@ -434,205 +404,49 @@
 
   <script>
 
-    // Cricket score centre — OpenCricket API adapter
-    const API_BASE = 'https://opencricketapi.com/v1';
-    let cricketKey = '';
-    let liveRefreshTimer = null;
-    let availableMatches = [];
-
-    const apiStatus = document.getElementById('cricketApiStatus');
-    function setApiStatus(message, type='') {
-      apiStatus.textContent = message;
-      apiStatus.className = 'score-status' + (type ? ' ' + type : '');
-    }
-    async function cricketGet(path) {
-      if (!cricketKey) throw new Error('Please enter your API key first.');
-      const response = await fetch(API_BASE + path, {
-        headers: { 'Authorization': 'Bearer ' + cricketKey, 'Accept': 'application/json' }
+    // Cricket score centre
+    function show(id, list, empty) {
+      const host = document.getElementById(id);
+      host.textContent = list.length ? '' : empty;
+      list.forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'fixture-row';
+        const score = (m.score || []).map(s => `${s.inning}: ${s.r}/${s.w} (${s.o})`).join(' · ');
+        [['strong', m.name], ['small', score], ['small', m.status]].forEach(([tag, text]) => {
+          const el = document.createElement(tag);
+          el.textContent = text || '';
+          el.style.display = 'block';
+          row.appendChild(el);
+        });
+        host.appendChild(row);
       });
-      let body = {};
-      try { body = await response.json(); } catch (_) {}
-      if (!response.ok) {
-        const message = body?.error?.message || body?.error?.code || ('HTTP ' + response.status);
-        throw new Error(message + (response.status === 403 ? ' — check your API plan.' : ''));
-      }
-      return body;
     }
-    function safeText(value) {
-      return String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    }
-    function dataArray(payload) {
-      if (Array.isArray(payload?.data)) return payload.data;
-      if (Array.isArray(payload?.data?.results)) return payload.data.results;
-      if (Array.isArray(payload?.results)) return payload.results;
-      return [];
-    }
-    function scoreLine(match) {
-      const innings = Array.isArray(match?.innings) ? match.innings : [];
-      if (innings.length) return innings.map(i => {
-        const t = i.total || i.score || {};
-        const team = i.team || i.team_name || '';
-        const runs = t.runs ?? i.runs ?? '—';
-        const wickets = t.wickets ?? i.wickets;
-        const overs = t.overs ?? i.overs;
-        return `${team ? team + ': ' : ''}${runs}${wickets != null ? '/' + wickets : ''}${overs != null ? ' (' + overs + ')' : ''}`;
-      }).join(' · ');
-      if (Array.isArray(match?.teams)) return match.teams.map(t => `${t.name || t.team || 'Team'} ${t.score || ''}`).join(' · ');
-      return 'Score details not supplied yet';
-    }
-    function matchName(m) {
-      if (m?.name) return m.name;
-      const teams = (m?.teams || []).map(t => t.name || t).filter(Boolean);
-      return teams.join(' vs ') || 'Cricket match';
-    }
-    function renderLiveMatches(matches) {
-      const host = document.getElementById('liveMatches');
-      if (!matches.length) {
-        host.innerHTML = '<div class="score-empty">No live matches were returned by the data provider right now.</div>';
-        return;
-      }
-      host.innerHTML = matches.map(m => `
-        <article class="live-match">
-          <div><span class="live-badge">LIVE</span><strong>${safeText(matchName(m))}</strong>
-            <small>${safeText(m.competition?.name || m.event_name || m.format || 'Cricket')} · ${safeText(m.venue?.name || m.venue || m.status || '')}</small>
-            <small>${safeText(m.status || m.result || 'In progress')}</small></div>
-          <div class="live-score">${safeText(scoreLine(m))}</div>
-        </article>`).join('');
-    }
-    function renderFixtures(fixtures) {
-      const host = document.getElementById('upcomingFixtures');
-      if (!fixtures.length) {
-        host.innerHTML = '<div class="score-empty">No upcoming fixtures were returned for the available date range.</div>';
-        return;
-      }
-      host.innerHTML = fixtures.map(m => `
-        <div class="fixture-row">
-          <div><strong>${safeText(matchName(m))}</strong><small>${safeText(m.competition?.name || m.event_name || m.format || 'Cricket')} · ${safeText(m.venue?.name || m.venue || 'Venue TBC')}</small></div>
-          <div>${safeText(m.date || m.start_time || m.start_at || '')}</div>
-        </div>`).join('');
-    }
-    function renderGenericTable(rows, host, preferredColumns) {
-      if (!Array.isArray(rows) || !rows.length) {
-        host.innerHTML = '<div class="score-empty">No table data was returned for this competition.</div>';
-        return;
-      }
-      const keys = preferredColumns.filter(k => rows.some(row => row[k] !== undefined));
-      const columns = keys.length ? keys : Object.keys(rows[0]).filter(k => typeof rows[0][k] !== 'object').slice(0, 9);
-      host.innerHTML = '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
-        columns.map(k => `<th>${safeText(k.replaceAll('_',' '))}</th>`).join('') +
-        '</tr></thead><tbody>' + rows.map(row => '<tr>' +
-        columns.map(k => `<td>${safeText(row[k])}</td>`).join('') +
-        '</tr>').join('') + '</tbody></table></div>';
-    }
-    function renderScorecard(payload) {
-      const host = document.getElementById('fullScorecard');
-      const data = payload?.data;
-      const innings = Array.isArray(data) ? data : (Array.isArray(data?.innings) ? data.innings : []);
-      if (!innings.length) {
-        host.innerHTML = '<div class="score-empty">The provider returned no scorecard innings for this match. It may not have started, or detailed data may not be available.</div>';
-        return;
-      }
-      host.innerHTML = innings.map((inn, idx) => {
-        const title = inn.team || inn.batting_team || inn.name || `Innings ${idx+1}`;
-        const total = inn.total || {};
-        const batting = inn.batting || inn.batsmen || inn.batters || [];
-        const bowling = inn.bowling || inn.bowlers || [];
-        const table = (rows, cols) => Array.isArray(rows) && rows.length
-          ? '<div class="data-table-wrap"><table class="data-table"><thead><tr>' + cols.map(c=>`<th>${safeText(c[1])}</th>`).join('') +
-            '</tr></thead><tbody>' + rows.map(r=>'<tr>'+cols.map(c=>`<td>${safeText(c[0].split('.').reduce((o,k)=>o?.[k],r))}</td>`).join('')+'</tr>').join('') + '</tbody></table></div>'
-          : '<div class="api-help">No detail supplied for this section.</div>';
-        const batCols = [['player.name','Batter'],['name','Player'],['runs','R'],['balls','B'],['fours','4s'],['sixes','6s'],['strike_rate','SR'],['dismissal','Dismissal']];
-        const bowlCols = [['player.name','Bowler'],['name','Bowler'],['overs','O'],['maidens','M'],['runs','R'],['wickets','W'],['economy','Econ']];
-        const chooseCols = (rows, cols) => cols.filter(c => rows.some(r => c[0].split('.').reduce((o,k)=>o?.[k],r) !== undefined)).filter((c,i,a)=>a.findIndex(x=>x[1]===c[1])===i);
-        return `<div class="innings-title">${safeText(title)} ${total.runs != null ? '— '+safeText(total.runs)+'/'+safeText(total.wickets ?? 0)+' ('+safeText(total.overs ?? '')+')' : ''}</div>
-          <h4>Batting</h4>${table(batting,chooseCols(batting,batCols))}
-          <h4>Bowling</h4>${table(bowling,chooseCols(bowling,bowlCols))}
-          ${inn.extras ? `<p class="api-help">Extras: ${safeText(JSON.stringify(inn.extras))}</p>` : ''}
-          ${Array.isArray(inn.fall_of_wickets) ? `<p class="api-help">Fall of wickets: ${safeText(inn.fall_of_wickets.map(x=>typeof x==='object'?JSON.stringify(x):x).join(', '))}</p>` : ''}`;
-      }).join('');
-    }
-    async function loadLive() {
-      const payload = await cricketGet('/live');
-      const matches = dataArray(payload);
-      renderLiveMatches(matches);
-      populateMatchSelect([...matches, ...availableMatches]);
-      document.getElementById('scoreUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString();
-      setApiStatus(`Connected. ${matches.length} live match(es) loaded.`, 'good');
-      return matches;
-    }
-    async function loadFixtures() {
-      const from = new Date().toISOString().slice(0,10);
-      const toDate = new Date(Date.now() + 14*86400000).toISOString().slice(0,10);
-      const payload = await cricketGet(`/fixtures?from=${from}&to=${toDate}`);
-      const fixtures = dataArray(payload);
-      availableMatches = fixtures;
-      renderFixtures(fixtures);
-      const livePayload = await cricketGet('/live');
-      populateMatchSelect([...dataArray(livePayload), ...fixtures]);
-    }
-    function populateMatchSelect(matches) {
-      const select = document.getElementById('scorecardMatchSelect');
-      select.innerHTML = '<option value="">Choose a match</option>' + matches.map(m =>
-        `<option value="${safeText(m.id || '')}">${safeText(matchName(m))} — ${safeText(m.date || '')}</option>`).join('');
-    }
-    async function connectCricket() {
-      cricketKey = document.getElementById('cricketApiKey').value.trim();
-      if (!cricketKey) { setApiStatus('Paste your API key first.', 'error'); return; }
-      clearInterval(liveRefreshTimer);
-      setApiStatus('Connecting to the cricket data provider…');
+    async function loadScores() {
+      const status = document.getElementById('cricketApiStatus');
       try {
-        const matches = await loadLive();
-        await loadFixtures();
-        liveRefreshTimer = setInterval(async () => {
-          try { await loadLive(); } catch (err) { setApiStatus('Live refresh: ' + err.message, 'error'); }
-        }, 30000);
-      } catch (err) {
-        setApiStatus('Could not load cricket data: ' + err.message, 'error');
+        const res = await fetch('/api/scores');
+        if (!res.ok) throw new Error();
+        const matches = await res.json();
+        const live = m => m.matchStarted && !m.matchEnded;
+        show('liveMatches', matches.filter(live), 'No live matches right now.');
+        show('upcomingFixtures', matches.filter(m => !live(m)), 'No other matches listed.');
+        status.textContent = '';
+      } catch (e) {
+        status.textContent = 'Scores are unavailable right now.';
       }
     }
-    document.getElementById('connectCricketApi').addEventListener('click', connectCricket);
-    document.getElementById('loadScorecard').addEventListener('click', async () => {
-      const id = document.getElementById('scorecardMatchSelect').value;
-      if (!id) { document.getElementById('fullScorecard').innerHTML = '<div class="score-empty">Select a match first. Upcoming fixtures populate this list.</div>'; return; }
-      const host = document.getElementById('fullScorecard');
-      host.innerHTML = '<div class="score-empty">Loading scorecard…</div>';
-      try { renderScorecard(await cricketGet(`/matches/${encodeURIComponent(id)}/scorecard`)); }
-      catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}</div>`; }
-    });
-
-    document.getElementById('findPslCompetition').addEventListener('click', async () => {
-      const host = document.getElementById('pslTable');
-      host.innerHTML = '<div class="score-empty">Searching competitions…</div>';
-      try {
-        const payload = await cricketGet('/search?q=Pakistan%20Super%20League&type=competition&limit=10');
-        const found = dataArray(payload);
-        const psl = found.find(x => /pakistan super league|\bpsl\b/i.test(x.name || x.title || '')) || found[0];
-        if (!psl?.id) throw new Error('No PSL competition was found. Check the provider coverage or enter its ID manually.');
-        document.getElementById('pslCompetitionId').value = psl.id;
-        host.innerHTML = `<div class="score-empty">Found: ${safeText(psl.name || psl.title)}. Now select “Load points table”.</div>`;
-      } catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}</div>`; }
-    });
-
-    document.getElementById('loadPslTable').addEventListener('click', async () => {
-      const id = document.getElementById('pslCompetitionId').value.trim();
-      const host = document.getElementById('pslTable');
-      if (!id) { host.innerHTML = '<div class="score-empty">Enter the PSL competition ID.</div>'; return; }
-      host.innerHTML = '<div class="score-empty">Loading PSL standings…</div>';
-      try {
-        const payload = await cricketGet(`/competitions/${encodeURIComponent(id)}/standings`);
-        const rows = dataArray(payload);
-        renderGenericTable(rows, host, ['position','rank','team','played','won','lost','no_result','points','net_run_rate']);
-      } catch (err) { host.innerHTML = `<div class="score-empty">${safeText(err.message)}. Verify the competition ID and your API access.</div>`; }
-    });
     document.querySelectorAll('[data-score-tab]').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('[data-score-tab]').forEach(b => {
           b.classList.toggle('active', b === button);
           b.setAttribute('aria-selected', String(b === button));
         });
-        document.querySelectorAll('.score-view').forEach(panel => panel.hidden = panel.id !== 'score' + button.dataset.scoreTab[0].toUpperCase() + button.dataset.scoreTab.slice(1));
+        const id = button.dataset.scoreTab === 'live' ? 'scoreLive' : 'scoreFixtures';
+        document.querySelectorAll('.score-view').forEach(p => p.hidden = p.id !== id);
       });
     });
+    loadScores();
+    setInterval(loadScores, 900000);
 
     // Mobile navigation
     const menuBtn = document.getElementById('menuBtn');
