@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://cricket-huddle360.mirabdullah394.workers.dev/sitemap.xml
