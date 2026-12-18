@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07120f">
+  <meta name="description" content="Cricket Huddle360 — cricket news, PSL updates, match stories and player stats.">
+  <title>Cricket Huddle360 | Your Cricket World</title>
+  <style>
+    :root {
+      --bg: #07120f;
+      --panel: #101f1a;
+      --panel-2: #152821;
+      --line: rgba(210, 239, 222, .12);
+      --text: #f2f8f3;
+      --muted: #9db2a5;
+      --green: #b7f34a;
+      --green-dark: #243b1b;
+      --orange: #ff9d4d;
+      --radius: 20px;
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(80,145,73,.17), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--green), #4ba76a, var(--orange)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7,18,15,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      color: #10200c; font-weight: 1000; font-size: 20px; letter-spacing: -2px;
+      background: linear-gradient(145deg, #d9ff7b, #80d93f);
+      box-shadow: 0 7px 22px rgba(183,243,74,.2);
+    }
+    .brand-name { font-weight: 900; letter-spacing: -.7px; font-size: 18px; line-height: 1.1; }
+    .brand-tag { color: var(--muted); font-size: 10px; letter-spacing: 2px; font-weight: 800; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #c2d1c7; font-size: 14px; font-weight: 650; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-cta, .primary-btn {
+      border: 0; border-radius: 999px; padding: 11px 17px; background: var(--green);
+      color: #14210e; font-weight: 850; box-shadow: 0 8px 24px rgba(183,243,74,.13);
+    }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 12px; padding: 8px 11px; }
+    .ticker { background: #0d1d16; border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: flex; gap: 16px; align-items: center; min-height: 42px; overflow: hidden; white-space: nowrap; font-size: 12px; }
+    .live-label { color: #10200c; background: var(--green); border-radius: 5px; padding: 3px 7px; font-weight: 950; letter-spacing: 1px; }
+    .ticker-text { color: #c4d2c9; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-text b { color: var(--green); margin-right: 8px; }
+    .hero { padding: 58px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: stretch; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: .99; letter-spacing: -3px; margin: 16px 0 18px; max-width: 680px; }
+    h1 span { color: var(--green); }
+    .hero-copy { color: #afc1b5; max-width: 570px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .secondary-btn { border: 1px solid var(--line); border-radius: 999px; padding: 10px 17px; color: #e6f0e8; background: rgba(255,255,255,.03); font-weight: 750; }
+    .hero-card {
+      min-height: 300px; border: 1px solid rgba(183,243,74,.2); border-radius: 26px; padding: 24px;
+      background:
+        linear-gradient(145deg, rgba(183,243,74,.12), transparent 55%),
+        linear-gradient(160deg, #1b3427, #0c1914 78%);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative;
+    }
+    .hero-card:after { content: "360°"; position: absolute; right: -14px; bottom: 22px; font-size: 112px; font-weight: 1000; color: rgba(183,243,74,.07); letter-spacing: -10px; }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); color: #d6e3d9; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+    .big-ball { width: 94px; height: 94px; border-radius: 50%; margin: 12px auto 4px; display: grid; place-items: center; font-size: 45px; background: radial-gradient(circle at 30% 25%, #f5ffcf, #9bdc45 65%, #477c2b); box-shadow: 0 15px 40px rgba(0,0,0,.3); }
+    .hero-card h2 { font-size: 26px; margin: 5px 0; letter-spacing: -.8px; }
+    .hero-card p { color: var(--muted); margin: 0; font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 22px; }
+    .stat { background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 16px; padding: 15px; }
+    .stat strong { display: block; color: var(--green); font-size: 24px; letter-spacing: -1px; }
+    .stat span { color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 1px; }
+    section { padding: 28px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+    .section-head h2 { font-size: 27px; margin: 5px 0 0; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 13px; }
+    .score-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+
+    .shorts-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+    .short-frame { position: relative; aspect-ratio: 9 / 16; background: #000; }
+    .short-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 760px) { .shorts-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .video-card { overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-info { padding: 15px 17px 17px; }
+    .video-info h3 { margin: 0 0 6px; font-size: 16px; }
+    .video-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .video-link { display: inline-flex; margin-top: 12px; color: var(--green); font-size: 12px; font-weight: 850; }
+    .score-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px; }
+    .score-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .teams { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin: 15px 0 10px; }
+    .team { display: flex; align-items: center; gap: 10px; font-weight: 850; }
+    .flag { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--panel-2); }
+    .score { font-weight: 900; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .score-note { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .demo-note { color: #83998b; font-size: 11px; margin-top: 10px; }
+    .content-grid { display: grid; grid-template-columns: 1.6fr .8fr; gap: 18px; align-items: start; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { border: 1px solid var(--line); color: #b9c9bf; background: transparent; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; }
+    .tab.active { background: var(--green); border-color: var(--green); color: #14210e; }
+    .search { width: min(220px,100%); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; outline: none; }
+    .search:focus { border-color: var(--green); }
+    .news-list { display: grid; gap: 13px; }
+    .news-card { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px; border: 1px solid var(--line); background: linear-gradient(120deg, var(--panel), #0c1914); border-radius: 18px; transition: transform .2s, border-color .2s; }
+    .news-card:hover { transform: translateY(-2px); border-color: rgba(183,243,74,.35); }
+    .news-art { min-height: 112px; border-radius: 13px; display: grid; place-items: center; font-size: 37px; background: radial-gradient(circle at 30% 20%, #416c3e, #172d21 70%); }
+    .news-card:nth-child(2) .news-art { background: radial-gradient(circle at 30% 20%, #77513b, #30231c 70%); }
+    .news-card:nth-child(3) .news-art { background: radial-gradient(circle at 30% 20%, #355d78, #172634 70%); }
+    .news-card:nth-child(4) .news-art { background: radial-gradient(circle at 30% 20%, #655b91, #242039 70%); }
+    .news-category { color: var(--green); font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
+    .news-card h3 { font-size: 16px; line-height: 1.3; margin: 5px 0 7px; }
+    .news-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .news-foot { color: #82988a; font-size: 10px; margin-top: 9px; }
+    .side-panel { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 19px; margin-bottom: 14px; }
+    .side-panel h3 { margin: 0 0 14px; font-size: 16px; }
+    .quick-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); color: #c2d1c7; font-size: 13px; }
+    .quick-link span:last-child { color: var(--green); }
+    .player { display: flex; gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .player-icon { width: 38px; height: 38px; display: grid; place-items: center; background: var(--panel-2); border-radius: 12px; }
+    .player b { display: block; font-size: 13px; }
+    .player small { color: var(--muted); font-size: 11px; }
+    .newsletter { background: linear-gradient(135deg, #243d20, #12241a); border: 1px solid rgba(183,243,74,.25); border-radius: var(--radius); padding: 20px; }
+    .newsletter h3 { margin: 0 0 7px; font-size: 18px; }
+    .newsletter p { color: #b5c8b8; font-size: 12px; margin: 0 0 14px; }
+    .newsletter form { display: flex; gap: 7px; }
+    .newsletter input { min-width: 0; width: 100%; background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 10px; color: white; padding: 10px; outline: none; }
+    .newsletter button { border: 0; background: var(--green); color: #14210e; border-radius: 10px; padding: 0 13px; font-weight: 900; }
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-row span { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: #c7d6cc; font-size: 12px; font-weight: 800; }
+    footer { border-top: 1px solid var(--line); margin-top: 38px; padding: 26px 0 35px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; padding: 24px; text-align: center; }
+    @media (max-width: 780px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px; background: #0b1913; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .hero { padding-top: 38px; }
+      .hero-grid, .content-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 250px; }
+      .score-grid, .video-grid { grid-template-columns: 1fr; }
+      .side-column { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+      .newsletter { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 26px, 1120px); }
+      .brand-name { font-size: 16px; }
+      h1 { letter-spacing: -2px; }
+      .stats { gap: 7px; }
+      .stat { padding: 12px 9px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 9px; }
+      .news-card { grid-template-columns: 82px 1fr; gap: 11px; padding: 11px; }
+      .news-art { min-height: 94px; font-size: 29px; }
+      .news-card h3 { font-size: 14px; }
+      .side-column { display: block; }
+      .section-head h2 { font-size: 23px; }
+    }
+
+
+    /* Cricket Huddle360 UI refresh */
+    :root {
+      --bg: #06100d;
+      --panel: #0e1d17;
+      --panel-2: #15291f;
+      --line: rgba(206, 239, 218, .13);
+      --green: #baff45;
+      --orange: #ffad62;
+      --radius: 22px;
+      --shadow: 0 22px 65px rgba(0,0,0,.32);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 16%, rgba(68,143,83,.12), transparent 28rem),
+        radial-gradient(ellipse at 92% 38%, rgba(186,255,69,.075), transparent 34rem),
+        var(--bg);
+    }
+    .wrap { width: min(1180px, calc(100% - 44px)); }
+    .topline { height: 4px; }
+    header { background: rgba(5,15,11,.92); border-bottom-color: rgba(186,255,69,.12); }
+    .nav { min-height: 82px; }
+    .brand-mark { width: 48px; height: 48px; border-radius: 16px; }
+    .nav-links { gap: clamp(13px, 2vw, 27px); }
+    .nav-links a { position: relative; padding: 8px 0; transition: color .2s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; border-radius: 3px; background: var(--green); transition: right .2s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
+    .nav-cta, .primary-btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .nav-cta:hover, .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(186,255,69,.22); background: #caff70; }
+    .secondary-btn, .tab, .menu-btn { transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+    .secondary-btn:hover, .menu-btn:hover { border-color: rgba(186,255,69,.55); background: rgba(186,255,69,.07); }
+    .ticker { background: rgba(13,29,22,.86); }
+    .live-label { border-radius: 6px; }
+    .hero { padding: clamp(48px, 7vw, 82px) 0 48px; }
+    .hero-grid { gap: clamp(28px, 5vw, 64px); align-items: center; }
+    h1 { max-width: 720px; font-size: clamp(42px, 6.3vw, 76px); line-height: .98; }
+    .hero-copy { font-size: 17px; line-height: 1.75; }
+    .hero-card { min-height: 340px; border-radius: 30px; border-color: rgba(186,255,69,.25); box-shadow: 0 24px 70px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.06); }
+    .hero-card::before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; right: -70px; top: 55px; border: 1px solid rgba(186,255,69,.13); box-shadow: 0 0 0 24px rgba(186,255,69,.025), 0 0 0 48px rgba(186,255,69,.018); }
+    .big-ball { border: 1px solid rgba(255,255,255,.2); }
+    .stats { gap: 14px; }
+    .stat { border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); transition: transform .2s ease, border-color .2s ease; }
+    .stat:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.35); }
+    section { padding: 42px 0; scroll-margin-top: 96px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-size: clamp(25px, 3vw, 32px); }
+    .quick-hub { padding: 4px 0 28px; }
+    .quick-hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .quick-tile { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(135deg, rgba(20,43,31,.92), rgba(10,25,18,.92)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .quick-tile:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.42); background: linear-gradient(135deg, rgba(29,57,38,.96), rgba(10,25,18,.96)); }
+    .quick-tile-icon { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #17240f; background: linear-gradient(145deg, #d8ff83, #9de33d); font-weight: 950; }
+    .quick-tile b, .quick-tile small { display: block; }
+    .quick-tile b { font-size: 13px; }
+    .quick-tile small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .quick-arrow { margin-left: auto; color: var(--green); font-weight: 900; }
+    .video-card, .score-card, .side-panel { box-shadow: 0 12px 34px rgba(0,0,0,.15); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .video-card:hover, .score-card:hover, .side-panel:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.3); box-shadow: 0 18px 42px rgba(0,0,0,.23); }
+    .video-info { padding: 17px 18px 19px; }
+    .score-card { padding: 21px; background: linear-gradient(145deg, #11251b, #0b1812); }
+    .score-meta { letter-spacing: .9px; }
+    .score-note { line-height: 1.65; }
+    .tab:hover { border-color: rgba(186,255,69,.45); color: var(--green); }
+    .tab.active:hover { color: #14210e; }
+    .search { min-height: 40px; }
+    .news-card { background: linear-gradient(125deg, rgba(17,36,26,.98), rgba(9,22,16,.98)); }
+    .news-card:hover { transform: translateY(-3px); }
+    .newsletter { box-shadow: 0 15px 36px rgba(0,0,0,.2); }
+    .social-row span { transition: border-color .2s ease, color .2s ease; }
+    .social-row span:hover { border-color: rgba(186,255,69,.4); color: var(--green); }
+    footer { background: rgba(4,12,8,.28); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 13px; font-size: 12px; }
+      .nav-cta { padding: 10px 13px; font-size: 12px; }
+      .quick-hub-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: min(100% - 32px, 1180px); }
+      .nav { min-height: 72px; }
+      .nav-links { top: 72px; padding: 20px 22px; }
+      .hero { padding-top: 42px; }
+      .hero-card { min-height: 280px; }
+      .quick-hub { padding-top: 0; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-name { font-size: 14px; }
+      .brand-tag { font-size: 9px; letter-spacing: 1.5px; }
+      .hero-copy { font-size: 15px; }
+      .quick-hub-grid { gap: 8px; }
+      .quick-tile { padding: 11px 9px; gap: 8px; border-radius: 14px; }
+      .quick-tile-icon { flex-basis: 34px; width: 34px; height: 34px; border-radius: 11px; }
+      .quick-tile b { font-size: 11px; }
+      .quick-tile small { font-size: 9px; }
+      .quick-arrow { font-size: 11px; }
+      section { padding: 32px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Cricket Huddle360 home">
+        <div class="brand-mark">CH</div>
+        <div>
+          <div class="brand-name">CRICKET HUDDLE360</div>
+          <div class="brand-tag">YOUR CRICKET WORLD</div>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#scores">Scores</a>
+        <a href="#videos">Videos</a>
+        <a href="#shorts">Shorts</a>
+        <a href="#news">Latest News</a>
+        <a href="#players">Players</a>
+        <a href="#community">Community</a>
+      </nav>
+      <a class="nav-cta" href="#news">Explore cricket ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="wrap ticker-inner">
+      <span class="live-label">HUDDLE FEED</span>
+      <div class="ticker-text"><b>WELCOME</b> Your daily huddle for cricket news, PSL stories, player performances and match-day discussion.</div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">The game. The stories. The stats.</div>
+          <h1>Every angle of<br>the game. <span>One huddle.</span></h1>
+          <p class="hero-copy">Welcome to Cricket Huddle360 — your home for cricket updates, PSL buzz, player stories and the numbers behind every performance.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#news">Explore latest updates ↗</a>
+            <a class="secondary-btn" href="#scores">View score centre</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>360°</strong><span>Cricket coverage</span></div>
+            <div class="stat"><strong>24/7</strong><span>Fan energy</span></div>
+            <div class="stat"><strong>🏏</strong><span>One game</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-top">
+            <span class="pill">🏏 THE CRICKET HUDDLE</span>
+            <span class="pill"><span class="dot"></span> FAN ZONE</span>
+          </div>
+          <div style="text-align:center; position:relative; z-index:1">
+            <div class="big-ball">🏏</div>
+            <h2>Feel every moment.</h2>
+            <p>News • Scores • Players • Passion</p>
+          </div>
+          <div class="card-top" style="position:relative;z-index:1">
+            <span class="pill">EST. FOR CRICKET FANS</span>
+            <span style="color:var(--green);font-size:12px;font-weight:900">LET'S PLAY ↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-hub" aria-label="Quick access">
+      <div class="wrap quick-hub-grid">
+        <a class="quick-tile" href="#scores"><span class="quick-tile-icon">📊</span><span><b>Match Centre</b><small>Scores & scorecards</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#videos"><span class="quick-tile-icon">▶</span><span><b>Latest Videos</b><small>Watch the channel</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#shorts"><span class="quick-tile-icon">▣</span><span><b>Cricket Shorts</b><small>Quick match moments</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#players"><span class="quick-tile-icon">🏏</span><span><b>Player Watch</b><small>Players to follow</small></span><span class="quick-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Watch the huddle</div><h2>Latest YouTube videos</h2></div>
+          <p>Watch the newest uploads from Cricket Huddle360</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/QdsVvsxZSXs" title="Cricket Huddle360 live stream 50" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 50</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/QdsVvsxZSXs?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/-FLT0bgP-9w" title="Cricket Huddle360 live stream 51" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 51</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/-FLT0bgP-9w?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/4_UfE-BM54M" title="Cricket Huddle360 live stream 52" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 52</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/4_UfE-BM54M?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/fTo9Xm46r38" title="Cricket Huddle360 live stream 53" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 53</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/fTo9Xm46r38?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/Bz6sD8NbNjQ" title="Cricket Huddle360 live stream 54" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 54</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/Bz6sD8NbNjQ?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/oXwYlhl-llQ" title="Cricket Huddle360 live stream 55" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 55</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/oXwYlhl-llQ?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/kOZzv18OOvc" title="Cricket Huddle360 live stream 56" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 56</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/kOZzv18OOvc?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/VNkbLjCpBA8" title="Cricket Huddle360 YouTube video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 1</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/VNkbLjCpBA8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/rIO4KxFOMO8" title="Cricket Huddle360 YouTube video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 2</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/rIO4KxFOMO8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/ZrC_m-D8rm4" title="Cricket Huddle360 YouTube video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 3</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/ZrC_m-D8rm4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/12VchY6k-7w" title="Cricket Huddle360 YouTube video 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 4</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/12VchY6k-7w" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/fYlOQ3Ht6Gs" title="Cricket Huddle360 YouTube video 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 5</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/fYlOQ3Ht6Gs" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/fd9evApDzc4" title="Cricket Huddle360 YouTube video 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 6</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/fd9evApDzc4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/WBMhYOyaGzQ" title="Cricket Huddle360 YouTube video 7" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 7</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/WBMhYOyaGzQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/4ojpE3uj6U8" title="Cricket Huddle360 YouTube video 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 8</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/4ojpE3uj6U8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/H9rd6DmrP4Y" title="Cricket Huddle360 YouTube video 9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 9</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/H9rd6DmrP4Y" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/pG70gK71mD0" title="Cricket Huddle360 YouTube video 10" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 10</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/pG70gK71mD0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/KjwZZm40TNs" title="Cricket Huddle360 YouTube video 11" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 11</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/KjwZZm40TNs" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/BblnakWRgFA" title="Cricket Huddle360 YouTube video 12" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 12</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/BblnakWRgFA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/5Gdc-uYWOZ8" title="Cricket Huddle360 YouTube video 13" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 13</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/5Gdc-uYWOZ8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/f9yOLXrbSiQ" title="Cricket Huddle360 YouTube video 14" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 14</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/f9yOLXrbSiQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/y-FeoPYSaKU" title="Cricket Huddle360 YouTube video 15" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 15</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/y-FeoPYSaKU" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/wHfeIOvY-Eg" title="Cricket Huddle360 YouTube video 16" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 16</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/wHfeIOvY-Eg" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/BVM9n9yPqos" title="Cricket Huddle360 YouTube video 17" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 17</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/BVM9n9yPqos" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/hUF0YB0SjyI" title="Cricket Huddle360 YouTube video 18" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 18</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/hUF0YB0SjyI" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/fklGEvR6JjU" title="Cricket Huddle360 YouTube video 19" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 19</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/fklGEvR6JjU" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/waLVGg7pjWk" title="Cricket Huddle360 YouTube video 20" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 20</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/waLVGg7pjWk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/Rl3PARfG3Uc" title="Cricket Huddle360 YouTube video 21" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 21</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/Rl3PARfG3Uc" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/CAspqEfLHdA" title="Cricket Huddle360 YouTube video 22" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 22</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/CAspqEfLHdA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/zd8ktNpgwik" title="Cricket Huddle360 YouTube video 23" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 23</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/zd8ktNpgwik" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/JOC8DNQVwyg" title="Cricket Huddle360 YouTube video 24" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 24</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/JOC8DNQVwyg" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/NgUe2xW--sE" title="Cricket Huddle360 YouTube video 25" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 25</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/NgUe2xW--sE" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/rXDMkfN5kGU" title="Cricket Huddle360 YouTube video 26" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 26</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/rXDMkfN5kGU" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/IEZ_8_sBqxg" title="Cricket Huddle360 YouTube video 27" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 27</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/IEZ_8_sBqxg" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/J9W_79ME4yw" title="Cricket Huddle360 YouTube video 28" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 28</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/J9W_79ME4yw" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/LHEQloQtLvM" title="Cricket Huddle360 YouTube video 29" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 29</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/LHEQloQtLvM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/sLH5iFyhPOc" title="Cricket Huddle360 YouTube video 30" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 30</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/sLH5iFyhPOc" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/UfIz6XdHrQo" title="Cricket Huddle360 YouTube video 31" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 31</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/UfIz6XdHrQo" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/kp6S1oo7WU0" title="Cricket Huddle360 YouTube video 32" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 32</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/kp6S1oo7WU0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/VKkeJFReds4" title="Cricket Huddle360 YouTube video 33" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 33</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/VKkeJFReds4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/Dmembe8s0UM" title="Cricket Huddle360 YouTube video 34" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 34</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/Dmembe8s0UM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/doUa6emd4dA" title="Cricket Huddle360 YouTube video 35" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 35</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/doUa6emd4dA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/QJHeOsyLCSC" title="Cricket Huddle360 YouTube video 36" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 36</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/QJHeOsyLCSC" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/gGc8Ic3ppD4" title="Cricket Huddle360 YouTube video 37" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 37</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/gGc8Ic3ppD4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/5Ay5lSqUEYk" title="Cricket Huddle360 YouTube video 38" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 38</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/5Ay5lSqUEYk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/-FVeC5Sy06A" title="Cricket Huddle360 YouTube video 39" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 39</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/-FVeC5Sy06A" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/-_XTuMNj-qA" title="Cricket Huddle360 YouTube video 40" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 40</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/-_XTuMNj-qA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/apkp5Ezz0X8" title="Cricket Huddle360 YouTube video 41" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 41</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/apkp5Ezz0X8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/msv5v0XIV3g" title="Cricket Huddle360 YouTube video 42" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 42</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/msv5v0XIV3g" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/P6A0woH59tM" title="Cricket Huddle360 YouTube video 43" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 43</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/P6A0woH59tM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/qWeGNP9ci1M" title="Cricket Huddle360 YouTube video 44" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 44</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/qWeGNP9ci1M" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/df7Iudv8ueY" title="Cricket Huddle360 YouTube video 45" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 45</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/df7Iudv8ueY" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/LD5gaOgj6sM" title="Cricket Huddle360 YouTube video 46" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 46</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/LD5gaOgj6sM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/otyuUunzL00" title="Cricket Huddle360 YouTube video 47" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 47</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/otyuUunzL00" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/VJDohkD37OM" title="Cricket Huddle360 YouTube video 48" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 48</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/VJDohkD37OM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/fCmb0yR4xc4" title="Cricket Huddle360 YouTube video 49" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 video 49</h3>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/fCmb0yR4xc4" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="shorts">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Quick cricket moments</div><h2>YouTube Shorts</h2></div>
+          <p>Short clips from Cricket Huddle360</p>
+        </div>
+        <div class="shorts-grid">
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/_jYgglgoOfQ" title="Cricket Huddle360 Short 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 1</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/_jYgglgoOfQ?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/rlKeXH9MADc" title="Cricket Huddle360 Short 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 2</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/rlKeXH9MADc?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/iiRC690qTlE" title="Cricket Huddle360 Short 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 3</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/iiRC690qTlE?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/T4GxBn0BIVc" title="Cricket Huddle360 Short 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 4</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/T4GxBn0BIVc?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/YyJcNCd6QXQ" title="Cricket Huddle360 Short 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 5</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/YyJcNCd6QXQ?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/c7dkwgEqkJU" title="Cricket Huddle360 Short 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 6</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/c7dkwgEqkJU?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/9e2GE6CkSwg" title="Cricket Huddle360 Short 7" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 7</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/9e2GE6CkSwg?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/AoBeXWFAF2g" title="Cricket Huddle360 Short 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 8</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/AoBeXWFAF2g?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/W781vwDcHHk" title="Cricket Huddle360 Short 9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 9</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/W781vwDcHHk?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aBh8ObQQkWc" title="Cricket Huddle360 Short 10" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 10</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/aBh8ObQQkWc?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/I6CzHxDPg0s" title="Cricket Huddle360 Short 11" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 11</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/I6CzHxDPg0s?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/sJ5zItuphTA" title="Cricket Huddle360 Short 12" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 12</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/sJ5zItuphTA?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/nmnZZ5bP_UU" title="Cricket Huddle360 Short 13" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 13</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/nmnZZ5bP_UU?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/78L5yqgPbN8" title="Cricket Huddle360 Short 14" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 14</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/78L5yqgPbN8?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/5lctpzJXrgg" title="Cricket Huddle360 Short 15" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 15</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/5lctpzJXrgg?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aBC4qNdSp9o" title="Cricket Huddle360 Short 16" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 16</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/aBC4qNdSp9o?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/1UNtfDcdZAc" title="Cricket Huddle360 Short 17" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 17</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/1UNtfDcdZAc?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/KlI2btboUzA" title="Cricket Huddle360 Short 18" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 18</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/KlI2btboUzA?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/_YfyJn-phPs" title="Cricket Huddle360 Short 19" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 19</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/_YfyJn-phPs?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/EKogslHphuU" title="Cricket Huddle360 Short 20" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 20</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/EKogslHphuU?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/cH_qMimVlhA" title="Cricket Huddle360 Short 21" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 21</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/cH_qMimVlhA?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/rDsFNRiZTCk" title="Cricket Huddle360 Short 22" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 22</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/rDsFNRiZTCk?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/XhSPxhks2vk" title="Cricket Huddle360 Short 23" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 23</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/XhSPxhks2vk?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/SG1Ajyse8X0" title="Cricket Huddle360 Short 24" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 24</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/SG1Ajyse8X0?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/dhqubpFGOBg" title="Cricket Huddle360 Short 25" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 25</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/dhqubpFGOBg?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/1qWdIiJdxtU" title="Cricket Huddle360 Short 26" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 26</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/1qWdIiJdxtU?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/Jgh1mE7Ehyg" title="Cricket Huddle360 Short 27" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 27</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/Jgh1mE7Ehyg?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/FJ8YtzNEEJg" title="Cricket Huddle360 Short 28" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 28</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/FJ8YtzNEEJg?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="short-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/DPBtMm2gBg0" title="Cricket Huddle360 Short 29" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 Short 29</h3>
+              <p>Watch this cricket Short from Cricket Huddle360.</p>
+              <a class="video-link" href="https://www.youtube.com/shorts/DPBtMm2gBg0?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scores">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Match centre</div><h2>Scoreboard spotlight</h2></div>
+          <p>Match previews · live data connection pending</p>
+        </div>
+        <div class="score-grid">
+          <article class="score-card">
+            <div class="score-meta"><span>🏆 T20 cricket</span><span>Match preview</span></div>
+            <div class="teams">
+              <div class="team"><span class="flag">🇵🇰</span> Pakistan</div><div class="score">—</div>
+              <div class="team"><span class="flag">🇮🇳</span> India</div><div class="score">—</div>
+            </div>
+            <div class="score-note">Match details and live score can be connected here later.</div>
+          </article>
+          <article class="score-card">
+            <div class="score-meta"><span>🔥 PSL hub</span><span>League tracker</span></div>
+            <div class="teams">
+              <div class="team"><span class="flag">🟢</span> Team A</div><div class="score">—</div>
+              <div class="team"><span class="flag">🟡</span> Team B</div><div class="score">—</div>
+            </div>
+            <div class="score-note">Add fixtures, points table and match results to this card.</div>
+          </article>
+        </div>
+        <div class="demo-note">Demo scoreboard only — live scores will appear here after a cricket data service is securely connected.</div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">From the boundary</div><h2>Latest cricket huddle</h2></div>
+          <p>Browse stories by category</p>
+        </div>
+        <div class="content-grid">
+          <div>
+            <div class="toolbar">
+              <div class="tabs" role="group" aria-label="Filter news">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="psl">PSL</button>
+                <button class="tab" data-filter="international">International</button>
+                <button class="tab" data-filter="players">Players</button>
+              </div>
+              <input class="search" id="searchInput" type="search" placeholder="Search stories…" aria-label="Search stories">
+            </div>
+            <div class="news-list" id="newsList">
+              <article class="news-card" data-category="psl">
+                <div class="news-art">🏆</div>
+                <div>
+                  <div class="news-category">PSL WATCH</div>
+                  <h3>PSL season watch: teams, signings and stories to follow</h3>
+                  <p>Keep an eye on squad news, team combinations and the big talking points ahead of the tournament.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="players">
+                <div class="news-art">🏏</div>
+                <div>
+                  <div class="news-category">PLAYER FOCUS</div>
+                  <h3>Player watch: the numbers behind a match-winning innings</h3>
+                  <p>Runs, strike rate, boundaries and consistency — explore the details behind a batter's performance.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="international">
+                <div class="news-art">🌍</div>
+                <div>
+                  <div class="news-category">INTERNATIONAL</div>
+                  <h3>International cricket: fixtures and series to look forward to</h3>
+                  <p>Follow the major teams, upcoming contests and key moments from cricket around the world.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+              <article class="news-card" data-category="psl">
+                <div class="news-art">📊</div>
+                <div>
+                  <div class="news-category">STATS CORNER</div>
+                  <h3>Cricket stats explained: average, economy and strike rate</h3>
+                  <p>A quick guide to the numbers fans use to understand batting and bowling performances.</p>
+                  <div class="news-foot">CRICKET HUDDLE360 · EDITORIAL PLACEHOLDER</div>
+                </div>
+              </article>
+            </div>
+            <div class="empty" id="emptyState" hidden>No stories match your search. Try another keyword.</div>
+          </div>
+
+          <aside class="side-column">
+            <div class="side-panel" id="players">
+              <h3>⭐ Players to follow</h3>
+              <div class="player"><div class="player-icon">🏏</div><div><b>Babar Azam</b><small>Batting · Pakistan</small></div></div>
+              <div class="player"><div class="player-icon">⚡</div><div><b>Shaheen Afridi</b><small>Bowling · Pakistan</small></div></div>
+              <div class="player"><div class="player-icon">🔥</div><div><b>Kusal Mendis</b><small>Batting · Sri Lanka</small></div></div>
+              <p class="demo-note">Example player list — edit names and details as needed.</p>
+            </div>
+            <div class="side-panel">
+              <h3>⚡ Quick huddle</h3>
+              <a class="quick-link" href="#scores"><span>Match centre</span><span>↗</span></a>
+              <a class="quick-link" href="#news"><span>PSL updates</span><span>↗</span></a>
+              <a class="quick-link" href="#community"><span>Join the community</span><span>↗</span></a>
+            </div>
+            <div class="newsletter" id="community">
+              <h3>Join the huddle.</h3>
+              <p>Get ready for cricket conversations, updates and fan stories. This demo form shows a local confirmation only.</p>
+              <form id="subscribeForm">
+                <input type="email" id="emailInput" placeholder="Your email address" aria-label="Your email address" required>
+                <button type="submit">Join</button>
+              </form>
+              <div id="formMessage" class="demo-note" aria-live="polite"></div>
+            </div>
+            <div class="side-panel">
+              <h3>Follow the conversation</h3>
+              <div class="social-row" aria-label="Social media profiles">
+                <span>Instagram</span>
+                <span>Facebook</span>
+                <span>YouTube</span>
+              </div>
+              <p class="demo-note">Add your official social profile links here when they are ready.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong style="color:var(--text)">CRICKET HUDDLE360</strong><br>Your cricket world, from every angle.</div>
+      <div>© <span id="year"></span> Cricket Huddle360. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // News category filters and search work together
+    let activeFilter = 'all';
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const searchInput = document.getElementById('searchInput');
+    const newsCards = [...document.querySelectorAll('.news-card')];
+    const emptyState = document.getElementById('emptyState');
+
+    function updateNews() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      newsCards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesText = card.textContent.toLowerCase().includes(term);
+        const show = matchesCategory && matchesText;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+      emptyState.hidden = visibleCount !== 0;
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        activeFilter = button.dataset.filter;
+        updateNews();
+      });
+    });
+    searchInput.addEventListener('input', updateNews);
+
+    // Demo-only newsletter confirmation. Connect a mailing-list service to collect emails.
+    document.getElementById('subscribeForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      document.getElementById('formMessage').textContent =
+        `Thanks! The form works as a demo, but ${email} has not been saved to a mailing list.`;
+      event.target.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
