@@ -1457,7 +1457,7 @@ fetch('/api/scores')
     }
 
     const intl = [...document.querySelectorAll('*')]
-      .find(el => el.children.length === 0 && el.textContent.includes('Global series'));
+      .find(el => el.children.length === 0 && el.textContent.includes('Follow the major teams'));
     const upcoming = matches.filter(m => !m.matchStarted).slice(0,3);
     if (intl && upcoming.length) {
       intl.innerHTML = upcoming.map(m =>
@@ -1466,7 +1466,6 @@ fetch('/api/scores')
     }
   })
   .catch(() => {});
-</script>
 </script>
 </body>
 </html>
