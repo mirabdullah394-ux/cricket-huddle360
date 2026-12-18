@@ -1431,7 +1431,7 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script>
+ <script>
 fetch('/api/scores')
   .then(r => r.json())
   .then(matches => {
@@ -1443,13 +1443,16 @@ fetch('/api/scores')
       (big.some(t => b.name.includes(t)) - big.some(t => a.name.includes(t))) ||
       ((b.matchStarted && !b.matchEnded) - (a.matchStarted && !a.matchEnded))
     );
-    box.innerHTML = matches.slice(0,4).map(m => {
-      const scores = (m.score || []).map(s =>
-        `${s.inning}: ${s.r}/${s.w} (${s.o} ov)`).join('<br>');
-      return `<div style="margin-bottom:12px">
-        <strong>${m.name}</strong><br>${scores}<br>
-        <em>${m.status}</em></div>`;
-    }).join('');
+    box.innerHTML =
+      '<div style="background:#0d1f16;border:1px solid #1e3a2a;border-radius:16px;padding:16px;margin:16px 0">' +
+      '<div style="color:#b6f09c;font-weight:700;margin-bottom:12px">LIVE SCORES</div>' +
+      matches.slice(0,4).map(m => {
+        const scores = (m.score || []).map(s =>
+          `${s.inning}: <strong>${s.r}/${s.w}</strong> (${s.o} ov)`).join('<br>');
+        return `<div style="margin-bottom:14px;color:#e8f5e9">
+          <strong>${m.name}</strong><br>${scores}<br>
+          <em style="color:#9db8a6">${m.status}</em></div>`;
+      }).join('') + '</div>';
   })
   .catch(() => {});
 </script>
