@@ -7,6 +7,14 @@
   <meta name="description" content="Cricket Huddle360 — cricket news, PSL updates, match stories and player stats.">
   <title>Cricket Huddle360 | Your Cricket World</title>
   <style>
+/* Click-to-play videos */
+.yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000 center/cover no-repeat;cursor:pointer}
+.yt-facade::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:rgba(186,255,69,.95);color:#14210e;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s}
+.yt-facade:hover::after{transform:translate(-50%,-50%) scale(1.08)}
+.video-card[hidden]{display:none}
+.more-wrap{text-align:center;margin-top:22px}
+</style>
+  <style>
     :root {
       --bg: #f5f8f3;
       --panel: #ffffff;
@@ -1422,4 +1430,54 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
+  <style>
+<script>
+document.querySelectorAll('.video-frame iframe, .short-frame iframe').forEach(frame => {
+  const m = frame.src.match(/embed\/([^?&#]+)/);
+  if (!m) return;
+  const id = m[1];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'yt-facade';
+  btn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+  btn.setAttribute('aria-label', 'Play: ' + frame.title);
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    f.title = frame.title;
+    f.allow = frame.allow;
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(f);
+  });
+  frame.replaceWith(btn);
+});
+
+function paginate(gridSel, first, step, label) {
+  const grid = document.querySelector(gridSel);
+  if (!grid) return;
+  const cards = [...grid.children];
+  if (cards.length <= first) return;
+  let shown = first;
+  const wrap = document.createElement('div');
+  wrap.className = 'more-wrap';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'secondary-btn';
+  const render = () => {
+    cards.forEach((c, i) => c.hidden = i >= shown);
+    const left = cards.length - shown;
+    btn.textContent = 'Show more ' + label + ' (' + left + ' more)';
+    wrap.hidden = left <= 0;
+  };
+  btn.addEventListener('click', () => { shown += step; render(); });
+  wrap.append(btn);
+  grid.after(wrap);
+  render();
+}
+paginate('.video-grid', 6, 6, 'videos');
+paginate('.shorts-grid', 8, 8, 'Shorts');
+</script>
+
+</style>
 </html>
