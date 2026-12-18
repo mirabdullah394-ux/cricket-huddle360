@@ -1431,5 +1431,27 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+  <script>
+fetch('/api/scores')
+  .then(r => r.json())
+  .then(matches => {
+    const box = [...document.querySelectorAll('*')]
+      .find(el => el.children.length === 0 && el.textContent.includes('Demo scoreboard'));
+    if (!box || !matches.length) return;
+    const big = ['Pakistan','India','Australia','England','New Zealand','South Africa','Sri Lanka','Bangladesh','West Indies','Afghanistan'];
+    matches.sort((a,b) =>
+      (big.some(t => b.name.includes(t)) - big.some(t => a.name.includes(t))) ||
+      ((b.matchStarted && !b.matchEnded) - (a.matchStarted && !a.matchEnded))
+    );
+    box.innerHTML = matches.slice(0,4).map(m => {
+      const scores = (m.score || []).map(s =>
+        `${s.inning}: ${s.r}/${s.w} (${s.o} ov)`).join('<br>');
+      return `<div style="margin-bottom:12px">
+        <strong>${m.name}</strong><br>${scores}<br>
+        <em>${m.status}</em></div>`;
+    }).join('');
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
