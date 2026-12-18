@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07120f">
   <meta name="description" content="Cricket Huddle360 — cricket news, PSL updates, match stories and player stats.">
   <title>Cricket Huddle360 | Your Cricket World</title>
   <style>
@@ -92,41 +93,20 @@
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
     .section-head h2 { font-size: 27px; margin: 5px 0 0; letter-spacing: -1px; }
     .section-head p { color: var(--muted); margin: 0; font-size: 13px; }
-
-    /* Cricket Huddle360 live score centre */
-    .score-controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin:0 0 16px}
-    .score-controls input,.score-controls select{min-width:0;width:100%;background:#0b1913;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
-    .score-controls input:focus,.score-controls select:focus{border-color:var(--green)}
-    .score-action{border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#14210e;font-weight:900}
-    .score-status{color:var(--muted);font-size:12px;margin:8px 0 16px;min-height:18px}
-    .score-status.error{color:#ff9b8f}.score-status.good{color:var(--green)}
-    .score-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
-    .score-tab{border:1px solid var(--line);border-radius:999px;background:transparent;color:#c6d5cb;padding:8px 13px;font-size:12px;font-weight:850}
-    .score-tab.active{background:var(--green);color:#14210e;border-color:var(--green)}
-    .score-panel{border:1px solid var(--line);background:linear-gradient(145deg,#14251d,#0d1914);border-radius:18px;padding:17px;margin-bottom:14px;overflow:hidden}
-    .score-panel h3{font-size:16px;margin:0 0 12px}
-    .live-match{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-    .live-match:first-child{border-top:0;padding-top:0}
-    .live-match small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-    .live-score{font-weight:950;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
-    .live-badge{display:inline-block;color:#15210e;background:var(--green);border-radius:5px;padding:3px 7px;font-size:9px;font-weight:950;letter-spacing:1px;margin-bottom:5px}
-    .data-table-wrap{overflow-x:auto}
-    .data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
-    .data-table th,.data-table td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}
-    .data-table th{color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:.8px}
-    .data-table td{color:#dce8df}
-    .data-table tr:last-child td{border-bottom:0}
-    .innings-title{color:var(--green);font-weight:900;font-size:13px;margin:16px 0 7px}
-    .fixture-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
-    .fixture-row:first-child{border-top:0}
-    .fixture-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-    .api-help{font-size:11px;color:#9db2a5;line-height:1.6;margin-top:10px}
-    .api-help a{color:var(--green);text-decoration:underline}
-    .score-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:13px}
-    .score-select{background:#0b1913;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%;margin-bottom:10px}
-    @media(max-width:560px){.score-controls{grid-template-columns:1fr}.live-match{grid-template-columns:1fr}.live-score{text-align:left}.fixture-row{flex-direction:column;gap:4px}}
-
     .score-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+
+    .shorts-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+    .short-frame { position: relative; aspect-ratio: 9 / 16; background: #000; }
+    .short-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 760px) { .shorts-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .video-card { overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-info { padding: 15px 17px 17px; }
+    .video-info h3 { margin: 0 0 6px; font-size: 16px; }
+    .video-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .video-link { display: inline-flex; margin-top: 12px; color: var(--green); font-size: 12px; font-weight: 850; }
     .score-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px; }
     .score-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
     .teams { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin: 15px 0 10px; }
@@ -168,7 +148,7 @@
     .newsletter input { min-width: 0; width: 100%; background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 10px; color: white; padding: 10px; outline: none; }
     .newsletter button { border: 0; background: var(--green); color: #14210e; border-radius: 10px; padding: 0 13px; font-weight: 900; }
     .social-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .social-row a { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: #c7d6cc; font-size: 12px; font-weight: 800; }
+    .social-row span { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: #c7d6cc; font-size: 12px; font-weight: 800; }
     footer { border-top: 1px solid var(--line); margin-top: 38px; padding: 26px 0 35px; color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; padding: 24px; text-align: center; }
@@ -180,7 +160,7 @@
       .hero { padding-top: 38px; }
       .hero-grid, .content-grid { grid-template-columns: 1fr; }
       .hero-card { min-height: 250px; }
-      .score-grid { grid-template-columns: 1fr; }
+      .score-grid, .video-grid { grid-template-columns: 1fr; }
       .side-column { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
       .newsletter { grid-column: 1 / -1; }
     }
@@ -198,18 +178,109 @@
       .side-column { display: block; }
       .section-head h2 { font-size: 23px; }
     }
-      .shorts-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
-    .short-frame { position: relative; aspect-ratio: 9 / 16; background: #000; }
-    .short-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    @media (max-width: 760px) { .shorts-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .video-card { overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
-    .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
-    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video-info { padding: 15px 17px 17px; }
-    .video-info h3 { margin: 0 0 6px; font-size: 16px; }
-    .video-info p { margin: 0; color: var(--muted); font-size: 12px; }
-    .video-link { display: inline-flex; margin-top: 12px; color: var(--green); font-size: 12px; font-weight: 850; }
+
+
+    /* Cricket Huddle360 UI refresh */
+    :root {
+      --bg: #06100d;
+      --panel: #0e1d17;
+      --panel-2: #15291f;
+      --line: rgba(206, 239, 218, .13);
+      --green: #baff45;
+      --orange: #ffad62;
+      --radius: 22px;
+      --shadow: 0 22px 65px rgba(0,0,0,.32);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 16%, rgba(68,143,83,.12), transparent 28rem),
+        radial-gradient(ellipse at 92% 38%, rgba(186,255,69,.075), transparent 34rem),
+        var(--bg);
+    }
+    .wrap { width: min(1180px, calc(100% - 44px)); }
+    .topline { height: 4px; }
+    header { background: rgba(5,15,11,.92); border-bottom-color: rgba(186,255,69,.12); }
+    .nav { min-height: 82px; }
+    .brand-mark { width: 48px; height: 48px; border-radius: 16px; }
+    .nav-links { gap: clamp(13px, 2vw, 27px); }
+    .nav-links a { position: relative; padding: 8px 0; transition: color .2s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; border-radius: 3px; background: var(--green); transition: right .2s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
+    .nav-cta, .primary-btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .nav-cta:hover, .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(186,255,69,.22); background: #caff70; }
+    .secondary-btn, .tab, .menu-btn { transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+    .secondary-btn:hover, .menu-btn:hover { border-color: rgba(186,255,69,.55); background: rgba(186,255,69,.07); }
+    .ticker { background: rgba(13,29,22,.86); }
+    .live-label { border-radius: 6px; }
+    .hero { padding: clamp(48px, 7vw, 82px) 0 48px; }
+    .hero-grid { gap: clamp(28px, 5vw, 64px); align-items: center; }
+    h1 { max-width: 720px; font-size: clamp(42px, 6.3vw, 76px); line-height: .98; }
+    .hero-copy { font-size: 17px; line-height: 1.75; }
+    .hero-card { min-height: 340px; border-radius: 30px; border-color: rgba(186,255,69,.25); box-shadow: 0 24px 70px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.06); }
+    .hero-card::before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; right: -70px; top: 55px; border: 1px solid rgba(186,255,69,.13); box-shadow: 0 0 0 24px rgba(186,255,69,.025), 0 0 0 48px rgba(186,255,69,.018); }
+    .big-ball { border: 1px solid rgba(255,255,255,.2); }
+    .stats { gap: 14px; }
+    .stat { border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); transition: transform .2s ease, border-color .2s ease; }
+    .stat:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.35); }
+    section { padding: 42px 0; scroll-margin-top: 96px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-size: clamp(25px, 3vw, 32px); }
+    .quick-hub { padding: 4px 0 28px; }
+    .quick-hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .quick-tile { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(135deg, rgba(20,43,31,.92), rgba(10,25,18,.92)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .quick-tile:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.42); background: linear-gradient(135deg, rgba(29,57,38,.96), rgba(10,25,18,.96)); }
+    .quick-tile-icon { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #17240f; background: linear-gradient(145deg, #d8ff83, #9de33d); font-weight: 950; }
+    .quick-tile b, .quick-tile small { display: block; }
+    .quick-tile b { font-size: 13px; }
+    .quick-tile small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .quick-arrow { margin-left: auto; color: var(--green); font-weight: 900; }
+    .video-card, .score-card, .side-panel { box-shadow: 0 12px 34px rgba(0,0,0,.15); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .video-card:hover, .score-card:hover, .side-panel:hover { transform: translateY(-3px); border-color: rgba(186,255,69,.3); box-shadow: 0 18px 42px rgba(0,0,0,.23); }
+    .video-info { padding: 17px 18px 19px; }
+    .score-card { padding: 21px; background: linear-gradient(145deg, #11251b, #0b1812); }
+    .score-meta { letter-spacing: .9px; }
+    .score-note { line-height: 1.65; }
+    .tab:hover { border-color: rgba(186,255,69,.45); color: var(--green); }
+    .tab.active:hover { color: #14210e; }
+    .search { min-height: 40px; }
+    .news-card { background: linear-gradient(125deg, rgba(17,36,26,.98), rgba(9,22,16,.98)); }
+    .news-card:hover { transform: translateY(-3px); }
+    .newsletter { box-shadow: 0 15px 36px rgba(0,0,0,.2); }
+    .social-row span { transition: border-color .2s ease, color .2s ease; }
+    .social-row span:hover { border-color: rgba(186,255,69,.4); color: var(--green); }
+    footer { background: rgba(4,12,8,.28); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 13px; font-size: 12px; }
+      .nav-cta { padding: 10px 13px; font-size: 12px; }
+      .quick-hub-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: min(100% - 32px, 1180px); }
+      .nav { min-height: 72px; }
+      .nav-links { top: 72px; padding: 20px 22px; }
+      .hero { padding-top: 42px; }
+      .hero-card { min-height: 280px; }
+      .quick-hub { padding-top: 0; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-name { font-size: 14px; }
+      .brand-tag { font-size: 9px; letter-spacing: 1.5px; }
+      .hero-copy { font-size: 15px; }
+      .quick-hub-grid { gap: 8px; }
+      .quick-tile { padding: 11px 9px; gap: 8px; border-radius: 14px; }
+      .quick-tile-icon { flex-basis: 34px; width: 34px; height: 34px; border-radius: 11px; }
+      .quick-tile b { font-size: 11px; }
+      .quick-tile small { font-size: 9px; }
+      .quick-arrow { font-size: 11px; }
+      section { padding: 32px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -279,28 +350,12 @@
       </div>
     </section>
 
-    <section id="scores">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Match centre</div><h2>Live cricket scoreboard</h2></div>
-          <p id="scoreUpdated">Latest matches</p>
-        </div>
-
-        <div id="cricketApiStatus" class="score-status" role="status">Loading scores…</div>
-
-        <div class="score-tabs" role="tablist" aria-label="Score centre sections">
-          <button class="score-tab active" data-score-tab="live" role="tab" aria-selected="true">🔴 Live scores</button>
-          <button class="score-tab" data-score-tab="fixtures" role="tab" aria-selected="false">Results &amp; upcoming</button>
-        </div>
-
-        <div id="scoreLive" class="score-view">
-          <div class="score-panel"><h3>🔴 Matches in progress</h3><div id="liveMatches"><div class="score-empty">Loading…</div></div></div>
-        </div>
-
-        <div id="scoreFixtures" class="score-view" hidden>
-          <div class="score-panel"><h3>📅 Results and upcoming matches</h3><div id="upcomingFixtures"><div class="score-empty">Loading…</div></div></div>
-        </div>
-        <div class="demo-note">Scores refresh about every 15 minutes. Data: CricketData.org.</div>
+    <section class="quick-hub" aria-label="Quick access">
+      <div class="wrap quick-hub-grid">
+        <a class="quick-tile" href="#scores"><span class="quick-tile-icon">📊</span><span><b>Match Centre</b><small>Scores & scorecards</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#videos"><span class="quick-tile-icon">▶</span><span><b>Latest Videos</b><small>Watch the channel</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#shorts"><span class="quick-tile-icon">▣</span><span><b>Cricket Shorts</b><small>Quick match moments</small></span><span class="quick-arrow">↗</span></a>
+        <a class="quick-tile" href="#players"><span class="quick-tile-icon">🏏</span><span><b>Player Watch</b><small>Players to follow</small></span><span class="quick-arrow">↗</span></a>
       </div>
     </section>
 
@@ -310,7 +365,28 @@
           <div><div class="eyebrow">Watch the huddle</div><h2>Latest YouTube videos</h2></div>
           <p>Watch the newest uploads from Cricket Huddle360</p>
         </div>
-        <div class="video-grid"> 
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/6RRf3wGNutY" title="Latest Cricket Huddle360 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Latest Cricket Huddle360 video</h3>
+              <p>Watch the latest video from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://youtu.be/6RRf3wGNutY" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/QdsVvsxZSXs" title="Cricket Huddle360 live stream 50" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Cricket Huddle360 live stream 50</h3>
+              <p>Watch this live stream from the Cricket Huddle360 channel.</p>
+              <a class="video-link" href="https://www.youtube.com/live/QdsVvsxZSXs?feature=share" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
             <div class="video-frame">
               <iframe src="https://www.youtube-nocookie.com/embed/-FLT0bgP-9w" title="Cricket Huddle360 live stream 51" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
@@ -1166,6 +1242,34 @@
       </div>
     </section>
 
+    <section id="scores">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Match centre</div><h2>Scoreboard spotlight</h2></div>
+          <p>Match previews · live data connection pending</p>
+        </div>
+        <div class="score-grid">
+          <article class="score-card">
+            <div class="score-meta"><span>🏆 T20 cricket</span><span>Match preview</span></div>
+            <div class="teams">
+              <div class="team"><span class="flag">🇵🇰</span> Pakistan</div><div class="score">—</div>
+              <div class="team"><span class="flag">🇮🇳</span> India</div><div class="score">—</div>
+            </div>
+            <div class="score-note">Match details and live score can be connected here later.</div>
+          </article>
+          <article class="score-card">
+            <div class="score-meta"><span>🔥 PSL hub</span><span>League tracker</span></div>
+            <div class="teams">
+              <div class="team"><span class="flag">🟢</span> Team A</div><div class="score">—</div>
+              <div class="team"><span class="flag">🟡</span> Team B</div><div class="score">—</div>
+            </div>
+            <div class="score-note">Add fixtures, points table and match results to this card.</div>
+          </article>
+        </div>
+        <div class="demo-note">Demo scoreboard only — live scores will appear here after a cricket data service is securely connected.</div>
+      </div>
+    </section>
+
     <section id="news">
       <div class="wrap">
         <div class="section-head">
@@ -1184,15 +1288,6 @@
               <input class="search" id="searchInput" type="search" placeholder="Search stories…" aria-label="Search stories">
             </div>
             <div class="news-list" id="newsList">
-              <article class="news-card" data-category="psl">
-                <div class="news-art">🏏</div>
-                <div>
-                  <div class="news-category">PSL WATCH</div>
-                  <h3>IPL bhi gaya, PSL bhi gaya? Marco Jansen mushkil mein</h3>
-                  <p>Jansen ne 30 November ko IPL chhorne ka elaan kiya. Reports ke mutabiq Cricket South Africa ne PSL ke liye NOC dene se inkaar kar diya hai. BCCI ne un par IPL ke darwaze hamesha ke liye band karne ka elaan kiya hai.</p>
-                  <div class="news-foot">CRICKET HUDDLE360 · 18 DECEMBER 2026</div>
-                </div>
-              </article>
               <article class="news-card" data-category="psl">
                 <div class="news-art">🏆</div>
                 <div>
@@ -1245,7 +1340,6 @@
               <h3>⚡ Quick huddle</h3>
               <a class="quick-link" href="#scores"><span>Match centre</span><span>↗</span></a>
               <a class="quick-link" href="#news"><span>PSL updates</span><span>↗</span></a>
-              <a class="quick-link" href="#videos"><span>YouTube videos</span><span>↗</span></a>
               <a class="quick-link" href="#community"><span>Join the community</span><span>↗</span></a>
             </div>
             <div class="newsletter" id="community">
@@ -1259,12 +1353,12 @@
             </div>
             <div class="side-panel">
               <h3>Follow the conversation</h3>
-              <div class="social-row">
-                <a href="#" aria-label="Instagram">Instagram</a>
-                <a href="#" aria-label="Facebook">Facebook</a>
-                <a href="#" aria-label="YouTube">YouTube</a>
+              <div class="social-row" aria-label="Social media profiles">
+                <span>Instagram</span>
+                <span>Facebook</span>
+                <span>YouTube</span>
               </div>
-              <p class="demo-note">Replace the # links with your real social profile URLs.</p>
+              <p class="demo-note">Add your official social profile links here when they are ready.</p>
             </div>
           </aside>
         </div>
@@ -1280,51 +1374,6 @@
   </footer>
 
   <script>
-
-    // Cricket score centre
-    function show(id, list, empty) {
-      const host = document.getElementById(id);
-      host.textContent = list.length ? '' : empty;
-      list.forEach(m => {
-        const row = document.createElement('div');
-        row.className = 'fixture-row';
-        const score = (m.score || []).map(s => `${s.inning}: ${s.r}/${s.w} (${s.o})`).join(' · ');
-        [['strong', m.name], ['small', score], ['small', m.status]].forEach(([tag, text]) => {
-          const el = document.createElement(tag);
-          el.textContent = text || '';
-          el.style.display = 'block';
-          row.appendChild(el);
-        });
-        host.appendChild(row);
-      });
-    }
-    async function loadScores() {
-      const status = document.getElementById('cricketApiStatus');
-      try {
-        const res = await fetch('/api/scores');
-        if (!res.ok) throw new Error();
-        const matches = await res.json();
-        const live = m => m.matchStarted && !m.matchEnded;
-        show('liveMatches', matches.filter(live), 'No live matches right now.');
-        show('upcomingFixtures', matches.filter(m => !live(m)), 'No other matches listed.');
-        status.textContent = '';
-      } catch (e) {
-        status.textContent = 'Scores are unavailable right now.';
-      }
-    }
-    document.querySelectorAll('[data-score-tab]').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('[data-score-tab]').forEach(b => {
-          b.classList.toggle('active', b === button);
-          b.setAttribute('aria-selected', String(b === button));
-        });
-        const id = button.dataset.scoreTab === 'live' ? 'scoreLive' : 'scoreFixtures';
-        document.querySelectorAll('.score-view').forEach(p => p.hidden = p.id !== id);
-      });
-    });
-    loadScores();
-    setInterval(loadScores, 900000);
-
     // Mobile navigation
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
