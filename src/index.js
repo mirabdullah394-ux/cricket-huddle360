@@ -108,15 +108,25 @@ export default {
       return json({ success: articles.length > 0, category, count: articles.length, articles });
     }
 
-    if (path === "/api/scores") {
+      if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
-      const res = await fetch(
-        `https://api.cricapi.com/v1/currentMatches?apikey=${env.CRICKET_API_KEY}&offset=0`,
-        { cf: { cacheTtl: 900, cacheEverything: true } }
-      );
-      const data = await res.json().catch(() => ({}));
-      if (data.status !== "success") return new Response("Unavailable", { status: 502 });
-      return Response.json(data.data || []);
+
+      const pages = await Promise.all([0, 25].map(async (offset) => {
+        const res = await fetch(
+          `https://api.cricapi.com/v1/currentMatches?apikey=${env.CRICKET_API_KEY}&offset=${offset}`,
+          { cf: { cacheTtl: 900, cacheEverything: true } }
+        );
+        const data = await res.json().catch(() => ({}));
+        return data.status === "success" ? (data.data || []) : [];
+      }));
+
+      const unique = new Map();
+      pages.flat().forEach((m) => {
+        if (m.id && !unique.has(m.id)) unique.set(m.id, m);
+      });
+
+      if (!unique.size) return new Response("Unavailable", { status: 502 });
+      return Response.json([...unique.values()]);
     }
 
     return env.ASSETS.fetch(request);
