@@ -51,20 +51,28 @@ async function getNews(category) {
 
   const selected = searches[category] || searches.all;
 
-  const feeds = await Promise.all(
-    selected.map(async (query) => {
+
+const feeds = await Promise.all(
+  selected.map(async (query) => {
+    try {
       const url =
         "https://news.google.com/rss/search?q=" +
         encodeURIComponent(query) +
         "&hl=en-PK&gl=PK&ceid=PK:en";
 
       const response = await fetch(url, {
-        headers: { "User-Agent": "CricketHuddle360/1.0" },
-        cf: { cacheTtl: 900, cacheEverything: true }
+        headers: {
+          "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0"
+        },
+        cf: {
+          cacheTtl: 900,
+          cacheEverything: true
+        }
       });
 
       if (!response.ok) {
-        throw new Error("News feed unavailable");
+        console.error("News feed unavailable:", query, response.status);
+        return [];
       }
 
       const xml = await response.text();
@@ -83,16 +91,15 @@ async function getNews(category) {
           };
         })
         .filter(item => item.title && item.link);
-    })
-  );
 
-  const unique = new Map();
-
-  feeds.flat().forEach(item => {
-    if (!unique.has(item.link)) {
-      unique.set(item.link, item);
+    } catch (error) {
+      console.error("News fetch error:", query, error);
+      return [];
     }
-  });
+  })
+);
+
+     
 
   return [...unique.values()]
     .sort((a, b) =>
