@@ -1,4 +1,3 @@
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -21,9 +20,7 @@ function decodeHTML(text) {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/&#(\d+);/g, (_, n) =>
-      String.fromCodePoint(Number(n))
-    )
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
       String.fromCodePoint(parseInt(n, 16))
     )
@@ -32,16 +29,49 @@ function decodeHTML(text) {
 
 function getTag(xml, tag) {
   const match = xml.match(
-    new RegExp(
-      `<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`,
-      "i"
-    )
+    new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i")
   );
-
   return match ? decodeHTML(match[1]) : "";
 }
 
-// FETCH CRICKET NEWS
+async function fetchFeed(query, category) {
+  try {
+    const url =
+      "https://news.google.com/rss/search?q=" +
+      encodeURIComponent(query) +
+      "&hl=en-PK&gl=PK&ceid=PK:en";
+
+    const response = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0" },
+      cf: { cacheTtl: 900, cacheEverything: true }
+    });
+
+    if (!response.ok) {
+      console.error("News feed unavailable:", query, response.status);
+      return [];
+    }
+
+    const xml = await response.text();
+
+    return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
+      .map((match) => {
+        const item = match[1];
+        return {
+          title: getTag(item, "title"),
+          link: getTag(item, "link"),
+          published: getTag(item, "pubDate"),
+          description: getTag(item, "description"),
+          source: getTag(item, "source"),
+          category
+        };
+      })
+      .filter((item) => item.title && item.link);
+  } catch (error) {
+    console.error("News fetch error:", query, error);
+    return [];
+  }
+}
+
 async function getNews(category) {
   const searches = {
     pakistan: ["Pakistan cricket"],
@@ -55,150 +85,65 @@ async function getNews(category) {
   };
 
   const selected = searches[category] || searches.all;
-
-  // Fetch news feeds independently
   const feeds = await Promise.all(
-    selected.map(async (query) => {
-      try {
-        const url =
-          "https://news.google.com/rss/search?q=" +
-          encodeURIComponent(query) +
-          "&hl=en-PK&gl=PK&ceid=PK:en";
-
-        const response = await fetch(url, {
-          headers: {
-            "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0"
-          },
-          cf: {
-            cacheTtl: 900,
-            cacheEverything: true
-          }
-        });
-
-        if (!response.ok) {
-          console.error(
-            "News feed unavailable:",
-            query,
-            response.status
-          );
-          return [];
-        }
-
-        const xml = await response.text();
-
-        return [...xml.matchAll(
-          /<item\b[^>]*>([\s\S]*?)<\/item>/gi
-        )]
-          .map(match => {
-            const item = match[1];
-
-            return {
-              title: getTag(item, "title"),
-              link: getTag(item, "link"),
-              published: getTag(item, "pubDate"),
-              description: getTag(item, "description"),
-              source: getTag(item, "source"),
-              category
-            };
-          })
-          .filter(item => item.title && item.link);
-
-      } catch (error) {
-        console.error("News fetch error:", query, error);
-        return [];
-      }
-    })
+    selected.map((query) => fetchFeed(query, category))
   );
 
-  // REMOVE DUPLICATE ARTICLES
   const unique = new Map();
-
-  feeds.flat().forEach(item => {
+  feeds.flat().forEach((item) => {
     const key = item.link || item.title;
-
-    if (!unique.has(key)) {
-      unique.set(key, item);
-    }
+    if (!unique.has(key)) unique.set(key, item);
   });
 
-  // SORT NEWS BY DATE
   return [...unique.values()]
-    .sort((a, b) =>
-      new Date(b.published).getTime() -
-      new Date(a.published).getTime()
+    .sort(
+      (a, b) =>
+        new Date(b.published).getTime() - new Date(a.published).getTime()
     )
     .slice(0, 30);
 }
 
-// CLOUDFLARE WORKER
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // CORS
     if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: corsHeaders
-      });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     if (request.method !== "GET") {
       return json({ error: "Method not allowed" }, 405);
     }
-if (path === "/api/news-debug") {
-  try {
-    const testUrl =
-      "https://news.google.com/rss/search?q=" +
-      encodeURIComponent("Pakistan cricket") +
-      "&hl=en-PK&gl=PK&ceid=PK:en";
 
-    const response = await fetch(testUrl);
-
-    if (!response.ok) {
+    // DEBUG ROUTE
+    if (path === "/api/news-debug") {
+      const articles = await fetchFeed("Pakistan cricket", "pakistan");
       return json({
-        success: false,
-        httpStatus: response.status,
-        error: "Google News RSS unavailable"
-      }, 502);
+        success: articles.length > 0,
+        parsedArticles: articles.length,
+        firstTitle: articles[0]?.title || null,
+        firstLink: articles[0]?.link || null,
+        articles: articles.slice(0, 10)
+      }, articles.length > 0 ? 200 : 502);
     }
 
-    const xml = await response.text();
+    // MAIN NEWS ROUTE: /api/news?category=pakistan|psl|international|all
+    if (path === "/api/news") {
+      const category = (url.searchParams.get("category") || "all").toLowerCase();
+      const articles = await getNews(category);
+      return json({ success: true, category, count: articles.length, articles });
+    }
 
-    const items = [
-      ...xml.matchAll(
-        /<item\b[^>]*>([\s\S]*?)<\/item>/gi
-      )
-    ];
+    // ROOT
+    if (path === "/") {
+      return json({
+        success: true,
+        message: "CricketHuddle360 API chal rahi hai",
+        routes: ["/api/news", "/api/news?category=pakistan", "/api/news?category=psl", "/api/news-debug"]
+      });
+    }
 
-    const articles = items.map(match => {
-      const item = match[1];
-
-      return {
-        title: getTag(item, "title"),
-        link: getTag(item, "link"),
-        published: getTag(item, "pubDate"),
-        description: getTag(item, "description"),
-        source: getTag(item, "source")
-      };
-    }).filter(article => article.title && article.link);
-
-    return json({
-      success: true,
-      httpStatus: response.status,
-      rssItemsFound: items.length,
-      parsedArticles: articles.length,
-      firstTitle: articles[0]?.title || null,
-      firstLink: articles[0]?.link || null,
-      articles: articles.slice(0, 10)
-    });
-
-  } catch (error) {
-    return json({
-      success: false,
-      error: error.message
-    }, 502);
+    return json({ error: "Route not found", path }, 404);
   }
-}
-}
+};
