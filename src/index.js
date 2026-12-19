@@ -32,75 +32,96 @@ function decodeHTML(text) {
 
 function getTag(xml, tag) {
   const match = xml.match(
-    new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i")
+    new RegExp(
+      `<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`,
+      "i"
+    )
   );
+
   return match ? decodeHTML(match[1]) : "";
 }
 
+// FETCH CRICKET NEWS
 async function getNews(category) {
   const searches = {
     pakistan: ["Pakistan cricket"],
     international: ["International cricket news"],
-    psl: ["Pakistan Super League 2027 PSL"],
+    psl: ["Pakistan Super League cricket"],
     all: [
       "Pakistan cricket",
       "International cricket news",
-      "Pakistan Super League 2027 PSL"
+      "Pakistan Super League cricket"
     ]
   };
 
   const selected = searches[category] || searches.all;
 
+  // Fetch news feeds independently
+  const feeds = await Promise.all(
+    selected.map(async (query) => {
+      try {
+        const url =
+          "https://news.google.com/rss/search?q=" +
+          encodeURIComponent(query) +
+          "&hl=en-PK&gl=PK&ceid=PK:en";
 
-const feeds = await Promise.all(
-  selected.map(async (query) => {
-    try {
-      const url =
-        "https://news.google.com/rss/search?q=" +
-        encodeURIComponent(query) +
-        "&hl=en-PK&gl=PK&ceid=PK:en";
+        const response = await fetch(url, {
+          headers: {
+            "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0"
+          },
+          cf: {
+            cacheTtl: 900,
+            cacheEverything: true
+          }
+        });
 
-      const response = await fetch(url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0"
-        },
-        cf: {
-          cacheTtl: 900,
-          cacheEverything: true
+        if (!response.ok) {
+          console.error(
+            "News feed unavailable:",
+            query,
+            response.status
+          );
+          return [];
         }
-      });
 
-      if (!response.ok) {
-        console.error("News feed unavailable:", query, response.status);
+        const xml = await response.text();
+
+        return [...xml.matchAll(
+          /<item\b[^>]*>([\s\S]*?)<\/item>/gi
+        )]
+          .map(match => {
+            const item = match[1];
+
+            return {
+              title: getTag(item, "title"),
+              link: getTag(item, "link"),
+              published: getTag(item, "pubDate"),
+              description: getTag(item, "description"),
+              source: getTag(item, "source"),
+              category
+            };
+          })
+          .filter(item => item.title && item.link);
+
+      } catch (error) {
+        console.error("News fetch error:", query, error);
         return [];
       }
+    })
+  );
 
-      const xml = await response.text();
+  // REMOVE DUPLICATE ARTICLES
+  const unique = new Map();
 
-      return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
-        .map(match => {
-          const item = match[1];
+  feeds.flat().forEach(item => {
+    const key = item.link || item.title;
 
-          return {
-            title: getTag(item, "title"),
-            link: getTag(item, "link"),
-            published: getTag(item, "pubDate"),
-            description: getTag(item, "description"),
-            source: getTag(item, "source"),
-            category
-          };
-        })
-        .filter(item => item.title && item.link);
-
-    } catch (error) {
-      console.error("News fetch error:", query, error);
-      return [];
+    if (!unique.has(key)) {
+      unique.set(key, item);
     }
-  })
-);
+  });
 
-     
-
+  // SORT NEWS BY DATE
   return [...unique.values()]
     .sort((a, b) =>
       new Date(b.published).getTime() -
@@ -109,18 +130,30 @@ const feeds = await Promise.all(
     .slice(0, 30);
 }
 
+// CLOUDFLARE WORKER
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // CORS
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders
+      });
     }
 
+    if (request.method !== "GET") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+
+    // CRICKET NEWS API
     if (path === "/api/news") {
       try {
-        const category = url.searchParams.get("category") || "all";
+        const category =
+          url.searchParams.get("category") || "all";
+
         const news = await getNews(category);
 
         return json({
@@ -130,7 +163,10 @@ export default {
           updated: new Date().toISOString(),
           articles: news
         });
+
       } catch (error) {
+        console.error("News API error:", error);
+
         return json({
           success: false,
           error: "Unable to fetch cricket news",
@@ -139,31 +175,62 @@ export default {
       }
     }
 
+    // LIVE CRICKET SCORES API
     if (path === "/api/scores") {
-      if (!env.CRICКET_API_KEY && !env.CRICKET_API_KEY) {
-        return json({ error: "Cricket API key not set" }, 503);
-      }
+      const apiKey = env.CRICKET_API_KEY;
 
-      const apiKey = env.CRICKET_API_KEY || env.CRICКET_API_KEY;
+      if (!apiKey) {
+        return json({
+          success: false,
+          error: "Cricket API key not set"
+        }, 503);
+      }
 
       try {
         const response = await fetch(
-          `https://api.cricapi.com/v1/currentMatches?apikey=${apiKey}&offset=0`,
-          { cf: { cacheTtl: 900, cacheEverything: true } }
+          `https://api.cricapi.com/v1/currentMatches?apikey=${encodeURIComponent(apiKey)}&offset=0`,
+          {
+            cf: {
+              cacheTtl: 60
+            }
+          }
         );
+
+        if (!response.ok) {
+          console.error("Cricket scores HTTP error:", response.status);
+
+          return json({
+            success: false,
+            error: "Score service unavailable"
+          }, 502);
+        }
 
         const data = await response.json();
 
         if (data.status !== "success") {
-          return json({ error: "Score service unavailable" }, 502);
+          return json({
+            success: false,
+            error: "Score service unavailable"
+          }, 502);
         }
 
-        return json(data.data || []);
+        return json({
+          success: true,
+          count: (data.data || []).length,
+          matches: data.data || []
+        });
+
       } catch (error) {
-        return json({ error: "Unable to fetch scores" }, 502);
+        console.error("Scores API error:", error);
+
+        return json({
+          success: false,
+          error: "Unable to fetch cricket scores"
+        }, 502);
       }
     }
 
+    // WEBSITE FILES
     return env.ASSETS.fetch(request);
   }
 };
