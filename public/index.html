@@ -1533,7 +1533,10 @@ fetch('/api/scores')
 
     const picked = matches
       .filter((m) => big.test(m.name || ""))
-      .sort((a, b) => rank(a) - rank(b) || new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
+            .sort((a, b) =>
+        rank(a) - rank(b) ||
+        (/women|u19|under-19/i.test(a.name) - /women|u19|under-19/i.test(b.name)) ||
+        new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
       .slice(0, 6);
 
     const list = picked.length ? picked : matches.slice(0, 6);
