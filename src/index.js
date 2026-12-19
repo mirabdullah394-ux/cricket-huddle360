@@ -147,9 +147,6 @@ export default {
     if (request.method !== "GET") {
       return json({ error: "Method not allowed" }, 405);
     }
-    
-if (path === "/api/news-debug") {
-
 if (path === "/api/news-debug") {
   try {
     const testUrl =
@@ -159,40 +156,49 @@ if (path === "/api/news-debug") {
 
     const response = await fetch(testUrl);
 
+    if (!response.ok) {
+      return json({
+        success: false,
+        httpStatus: response.status,
+        error: "Google News RSS unavailable"
+      }, 502);
+    }
+
     const xml = await response.text();
 
     const items = [
-      ...xml.matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/gi)
+      ...xml.matchAll(
+        /<item\b[^>]*>([\s\S]*?)<\/item>/gi
+      )
     ];
 
-    const firstItem = items[0]?.[0] || "";
-
-    const parsed = items.map(match => {
-      const item = match[0];
+    const articles = items.map(match => {
+      const item = match[1];
 
       return {
         title: getTag(item, "title"),
         link: getTag(item, "link"),
-        published: getTag(item, "pubDate")
+        published: getTag(item, "pubDate"),
+        description: getTag(item, "description"),
+        source: getTag(item, "source")
       };
-    });
+    }).filter(article => article.title && article.link);
 
     return json({
-      success: response.ok,
+      success: true,
       httpStatus: response.status,
       rssItemsFound: items.length,
-      firstTitle: getTag(firstItem, "title"),
-      firstLink: getTag(firstItem, "link"),
-      parsedArticles: parsed.filter(
-        item => item.title && item.link
-      ).length,
-      sampleArticle: parsed[0] || null
+      parsedArticles: articles.length,
+      firstTitle: articles[0]?.title || null,
+      firstLink: articles[0]?.link || null,
+      articles: articles.slice(0, 10)
     });
 
   } catch (error) {
     return json({
       success: false,
-      error: String(error)
+      error: error.message
     }, 502);
   }
+}
 }
