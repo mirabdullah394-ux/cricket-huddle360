@@ -28,29 +28,39 @@ function getTag(xml, tag) {
 }
 
 async function fetchFeed(query, category) {
-  try {
-    const url = "https://news.google.com/rss/search?q=" +
-      encodeURIComponent(query) + "&hl=en-PK&gl=PK&ceid=PK:en";
-    const response = await fetch(url);
-    if (!response.ok) return [];
-    const xml = await response.text();
-    return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
-      .map((match) => {
-        const item = match[1];
-        return {
-          title: getTag(item, "title"),
-          link: getTag(item, "link"),
-          published: getTag(item, "pubDate"),
-          description: getTag(item, "description"),
-          source: getTag(item, "source"),
-          category
-        };
-      })
-      .filter((item) => item.title && item.link);
-  } catch (error) {
-    console.error("News fetch error:", query, error);
-    return [];
+  const urls = [
+    "https://www.bing.com/news/search?q=" + encodeURIComponent(query) + "&format=rss",
+    "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-PK&gl=PK&ceid=PK:en"
+  ];
+
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
+      });
+      if (!response.ok) continue;
+
+      const xml = await response.text();
+      const articles = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
+        .map((match) => {
+          const item = match[1];
+          return {
+            title: getTag(item, "title"),
+            link: getTag(item, "link"),
+            published: getTag(item, "pubDate"),
+            description: getTag(item, "description"),
+            source: getTag(item, "News:Source") || getTag(item, "source"),
+            category
+          };
+        })
+        .filter((item) => item.title && item.link);
+
+      if (articles.length > 0) return articles;
+    } catch (error) {
+      console.error("Feed error:", url, error);
+    }
   }
+  return [];
 }
 
 async function getNews(category) {
@@ -81,23 +91,6 @@ export default {
     }
     if (request.method !== "GET") {
       return json({ error: "Method not allowed" }, 405);
-    }
-
-    if (path === "/api/news-debug") {
-      const testUrl = "https://news.google.com/rss/search?q=" +
-        encodeURIComponent("Pakistan cricket") + "&hl=en-PK&gl=PK&ceid=PK:en";
-      const response = await fetch(testUrl);
-      const xml = await response.text();
-      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
-      const first = items[0]?.[1] || "";
-      return json({
-        httpStatus: response.status,
-        xmlLength: xml.length,
-        itemsFound: items.length,
-        firstTitle: getTag(first, "title"),
-        firstLink: getTag(first, "link"),
-        preview: xml.slice(0, 500)
-      });
     }
 
     if (path === "/api/news") {
