@@ -29,16 +29,14 @@ function getTag(xml, tag) {
 
 const FEEDS = {
   pakistan: [
-    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" },
-    { url: "https://www.dawn.com/feeds/sport", source: "Dawn" }
+    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" }
   ],
   international: [
     { url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", source: "ESPNcricinfo" },
     { url: "https://feeds.bbci.co.uk/sport/cricket/rss.xml", source: "BBC Sport" }
   ],
   psl: [
-    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" },
-    { url: "https://www.dawn.com/feeds/sport", source: "Dawn" }
+    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" }
   ]
 };
 FEEDS.all = [...FEEDS.pakistan, ...FEEDS.international];
@@ -46,12 +44,15 @@ FEEDS.all = [...FEEDS.pakistan, ...FEEDS.international];
 async function fetchFeed(feed, category) {
   try {
     const response = await fetch(feed.url, {
-      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "application/rss+xml, application/xml, text/xml" }
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "Accept": "application/rss+xml, application/xml, text/xml"
+      },
+      cf: { cacheTtl: 900, cacheEverything: true }
     });
-    if (!response.ok) return { articles: [], debug: { source: feed.source, status: response.status, items: 0 } };
-
+    if (!response.ok) return [];
     const xml = await response.text();
-    const articles = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
+    return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
       .map((match) => {
         const item = match[1];
         return {
@@ -64,17 +65,16 @@ async function fetchFeed(feed, category) {
         };
       })
       .filter((item) => item.title && item.link);
-
-    return { articles, debug: { source: feed.source, status: response.status, length: xml.length, items: articles.length } };
   } catch (error) {
-    return { articles: [], debug: { source: feed.source, status: 0, error: error.message, items: 0 } };
+    console.error("Feed error:", feed.url, error);
+    return [];
   }
 }
 
 async function getNews(category) {
   const feeds = FEEDS[category] || FEEDS.all;
   const results = await Promise.all(feeds.map((f) => fetchFeed(f, category)));
-  let articles = results.flatMap((r) => r.articles);
+  let articles = results.flat();
 
   if (category === "psl") {
     const filtered = articles.filter((a) =>
@@ -89,36 +89,36 @@ async function getNews(category) {
     if (!unique.has(item.link)) unique.set(item.link, item);
   });
 
-  return {
-    articles: [...unique.values()]
-      .sort((a, b) => new Date(b.published) - new Date(a.published))
-      .slice(0, 30),
-    debug: results.map((r) => r.debug)
-  };
+  return [...unique.values()]
+    .sort((a, b) => new Date(b.published) - new Date(a.published))
+    .slice(0, 30);
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders });
-    }
-    if (request.method !== "GET") {
-      return json({ error: "Method not allowed" }, 405);
-    }
-
     if (path === "/api/news") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: corsHeaders });
+      }
       const category = (url.searchParams.get("category") || "all").toLowerCase();
-      const { articles, debug } = await getNews(category);
-      return json({ success: articles.length > 0, category, count: articles.length, debug, articles });
+      const articles = await getNews(category);
+      return json({ success: articles.length > 0, category, count: articles.length, articles });
     }
 
-    if (path === "/") {
-      return json({ success: true, message: "CricketHuddle360 API chal rahi hai" });
+    if (path === "/api/scores") {
+      if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
+      const res = await fetch(
+        `https://api.cricapi.com/v1/currentMatches?apikey=${env.CRICKET_API_KEY}&offset=0`,
+        { cf: { cacheTtl: 900, cacheEverything: true } }
+      );
+      const data = await res.json().catch(() => ({}));
+      if (data.status !== "success") return new Response("Unavailable", { status: 502 });
+      return Response.json(data.data || []);
     }
 
-    return json({ error: "Route not found", path }, 404);
+    return env.ASSETS.fetch(request);
   }
 };
