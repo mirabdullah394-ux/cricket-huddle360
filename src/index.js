@@ -33,7 +33,6 @@ function getTag(xml, tag) {
   );
   return match ? decodeHTML(match[1]) : "";
 }
-
 async function fetchFeed(query, category) {
   try {
     const url =
@@ -41,10 +40,7 @@ async function fetchFeed(query, category) {
       encodeURIComponent(query) +
       "&hl=en-PK&gl=PK&ceid=PK:en";
 
-    const response = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 CricketHuddle360/1.0" },
-      cf: { cacheTtl: 900, cacheEverything: true }
-    });
+    const response = await fetch(url);
 
     if (!response.ok) {
       console.error("News feed unavailable:", query, response.status);
@@ -52,8 +48,9 @@ async function fetchFeed(query, category) {
     }
 
     const xml = await response.text();
+    console.log("Feed:", query, "Status:", response.status, "Length:", xml.length);
 
-    return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
+    return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
       .map((match) => {
         const item = match[1];
         return {
@@ -72,78 +69,8 @@ async function fetchFeed(query, category) {
   }
 }
 
-async function getNews(category) {
-  const searches = {
-    pakistan: ["Pakistan cricket"],
-    international: ["International cricket news"],
-    psl: ["Pakistan Super League cricket"],
-    all: [
-      "Pakistan cricket",
-      "International cricket news",
-      "Pakistan Super League cricket"
-    ]
-  };
 
-  const selected = searches[category] || searches.all;
-  const feeds = await Promise.all(
-    selected.map((query) => fetchFeed(query, category))
-  );
 
-  const unique = new Map();
-  feeds.flat().forEach((item) => {
-    const key = item.link || item.title;
-    if (!unique.has(key)) unique.set(key, item);
-  });
 
-  return [...unique.values()]
-    .sort(
-      (a, b) =>
-        new Date(b.published).getTime() - new Date(a.published).getTime()
-    )
-    .slice(0, 30);
-}
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders });
-    }
-
-    if (request.method !== "GET") {
-      return json({ error: "Method not allowed" }, 405);
-    }
-
-    // DEBUG ROUTE
-    if (path === "/api/news-debug") {
-      const articles = await fetchFeed("Pakistan cricket", "pakistan");
-      return json({
-        success: articles.length > 0,
-        parsedArticles: articles.length,
-        firstTitle: articles[0]?.title || null,
-        firstLink: articles[0]?.link || null,
-        articles: articles.slice(0, 10)
-      }, articles.length > 0 ? 200 : 502);
-    }
-
-    // MAIN NEWS ROUTE: /api/news?category=pakistan|psl|international|all
-    if (path === "/api/news") {
-      const category = (url.searchParams.get("category") || "all").toLowerCase();
-      const articles = await getNews(category);
-      return json({ success: true, category, count: articles.length, articles });
-    }
-
-    // ROOT
-    if (path === "/") {
-      return json({
-        success: true,
-        message: "CricketHuddle360 API chal rahi hai",
-        routes: ["/api/news", "/api/news?category=pakistan", "/api/news?category=psl", "/api/news-debug"]
-      });
-    }
-
-    return json({ error: "Route not found", path }, 404);
   }
 };
