@@ -1467,5 +1467,52 @@ fetch('/api/scores')
   })
   .catch(() => {});
 </script>
+  <script>
+(async function loadNews() {
+  const list = document.getElementById("newsList");
+  if (!list) return;
+
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const icons = { pakistan: "🇵🇰", psl: "🏆", international: "🌍", players: "🏏" };
+  const labels = { pakistan: "PAKISTAN", psl: "PSL WATCH", international: "INTERNATIONAL", players: "PLAYER FOCUS" };
+
+  try {
+    const cats = ["pakistan", "psl", "international"];
+    const results = await Promise.all(
+      cats.map((c) => fetch("/api/news?category=" + c).then((r) => r.json()).catch(() => ({ articles: [] })))
+    );
+
+    const seen = new Set();
+    const articles = [];
+    results.forEach((data, i) => {
+      (data.articles || []).forEach((a) => {
+        if (seen.has(a.link)) return;
+        seen.add(a.link);
+        articles.push({ ...a, cat: cats[i] });
+      });
+    });
+
+    if (!articles.length) return; // khabar na aaye to placeholder rehne do
+
+    articles.sort((a, b) => new Date(b.published) - new Date(a.published));
+
+    list.innerHTML = articles.slice(0, 18).map((a) => `
+      <article class="news-card" data-category="${a.cat}">
+        <div class="news-art">${icons[a.cat] || "🏏"}</div>
+        <div>
+          <div class="news-category">${labels[a.cat] || "CRICKET"}</div>
+          <h3><a href="${esc(a.link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(a.title)}</a></h3>
+          <p>${esc(a.description).slice(0, 160)}</p>
+          <div class="news-foot">${esc(a.source || "CRICKET HUDDLE360")} · ${new Date(a.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</div>
+        </div>
+      </article>
+    `).join("");
+  } catch (e) {
+    console.error("News load nahi hui:", e);
+  }
+})();
+</script>
 </body>
 </html>
