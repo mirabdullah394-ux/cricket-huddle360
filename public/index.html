@@ -1539,7 +1539,8 @@ fetch('/api/scores')
         new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
       .slice(0, 6);
 
-    const list = picked.length ? picked : matches.slice(0, 6);
+        const mens = matches.filter((m) => !/women|u19|under-19/i.test(m.name || ""));
+    const list = picked.length ? picked : mens.slice(0, 6);
 
     const scoreFor = (m, team) => {
       const s = (m.score || []).filter((x) => (x.inning || "").startsWith(team)).pop();
