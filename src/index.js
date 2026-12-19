@@ -149,17 +149,15 @@ export default {
     }
     
 if (path === "/api/news-debug") {
+
+if (path === "/api/news-debug") {
   try {
     const testUrl =
       "https://news.google.com/rss/search?q=" +
       encodeURIComponent("Pakistan cricket") +
       "&hl=en-PK&gl=PK&ceid=PK:en";
 
-    const response = await fetch(testUrl, {
-      headers: {
-        "User-Agent": "Mozilla/5.0"
-      }
-    });
+    const response = await fetch(testUrl);
 
     const xml = await response.text();
 
@@ -167,11 +165,28 @@ if (path === "/api/news-debug") {
       ...xml.matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/gi)
     ];
 
+    const firstItem = items[0]?.[0] || "";
+
+    const parsed = items.map(match => {
+      const item = match[0];
+
+      return {
+        title: getTag(item, "title"),
+        link: getTag(item, "link"),
+        published: getTag(item, "pubDate")
+      };
+    });
+
     return json({
       success: response.ok,
       httpStatus: response.status,
       rssItemsFound: items.length,
-      preview: xml.slice(0, 500)
+      firstTitle: getTag(firstItem, "title"),
+      firstLink: getTag(firstItem, "link"),
+      parsedArticles: parsed.filter(
+        item => item.title && item.link
+      ).length,
+      sampleArticle: parsed[0] || null
     });
 
   } catch (error) {
@@ -181,91 +196,3 @@ if (path === "/api/news-debug") {
     }, 502);
   }
 }
-
-
-    // CRICKET NEWS API
-    if (path === "/api/news") {
-      try {
-        const category =
-          url.searchParams.get("category") || "all";
-
-        const news = await getNews(category);
-
-        return json({
-          success: true,
-          category,
-          count: news.length,
-          updated: new Date().toISOString(),
-          articles: news
-        });
-
-      } catch (error) {
-        console.error("News API error:", error);
-
-        return json({
-          success: false,
-          error: "Unable to fetch cricket news",
-          articles: []
-        }, 502);
-      }
-    }
-
-    // LIVE CRICKET SCORES API
-    if (path === "/api/scores") {
-      const apiKey = env.CRICKET_API_KEY;
-
-      if (!apiKey) {
-        return json({
-          success: false,
-          error: "Cricket API key not set"
-        }, 503);
-      }
-
-      try {
-        const response = await fetch(
-          `https://api.cricapi.com/v1/currentMatches?apikey=${encodeURIComponent(apiKey)}&offset=0`,
-          {
-            cf: {
-              cacheTtl: 60
-            }
-          }
-        );
-
-        if (!response.ok) {
-          console.error("Cricket scores HTTP error:", response.status);
-
-          return json({
-            success: false,
-            error: "Score service unavailable"
-          }, 502);
-        }
-
-        const data = await response.json();
-
-        if (data.status !== "success") {
-          return json({
-            success: false,
-            error: "Score service unavailable"
-          }, 502);
-        }
-
-        return json({
-          success: true,
-          count: (data.data || []).length,
-          matches: data.data || []
-        });
-
-      } catch (error) {
-        console.error("Scores API error:", error);
-
-        return json({
-          success: false,
-          error: "Unable to fetch cricket scores"
-        }, 502);
-      }
-    }
-
-    // WEBSITE FILES
-    return env.ASSETS.fetch(request);
-  }
-};
