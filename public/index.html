@@ -1532,7 +1532,7 @@ fetch('/api/scores')
     const rank = (m) => (m.matchStarted && !m.matchEnded) ? 0 : (!m.matchStarted ? 1 : 2);
 
     const picked = matches
-      .filter((m) => big.test(m.name || ""))
+            .filter((m) => big.test(m.name || "") && !/women|u19|under-19/i.test(m.name || ""))
             .sort((a, b) =>
         rank(a) - rank(b) ||
         (/women|u19|under-19/i.test(a.name) - /women|u19|under-19/i.test(b.name)) ||
