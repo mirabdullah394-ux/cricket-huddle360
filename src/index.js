@@ -147,6 +147,41 @@ export default {
     if (request.method !== "GET") {
       return json({ error: "Method not allowed" }, 405);
     }
+    
+if (path === "/api/news-debug") {
+  try {
+    const testUrl =
+      "https://news.google.com/rss/search?q=" +
+      encodeURIComponent("Pakistan cricket") +
+      "&hl=en-PK&gl=PK&ceid=PK:en";
+
+    const response = await fetch(testUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0"
+      }
+    });
+
+    const xml = await response.text();
+
+    const items = [
+      ...xml.matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/gi)
+    ];
+
+    return json({
+      success: response.ok,
+      httpStatus: response.status,
+      rssItemsFound: items.length,
+      preview: xml.slice(0, 500)
+    });
+
+  } catch (error) {
+    return json({
+      success: false,
+      error: String(error)
+    }, 502);
+  }
+}
+
 
     // CRICKET NEWS API
     if (path === "/api/news") {
