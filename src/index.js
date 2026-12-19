@@ -111,7 +111,7 @@ export default {
       if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
-      const pages = await Promise.all([0, 25].map(async (offset) => {
+      const pages = await Promise.all([0, 25, 50, 75, 100, 125].map(async (offset) => {
         const res = await fetch(
           `https://api.cricapi.com/v1/currentMatches?apikey=${env.CRICKET_API_KEY}&offset=${offset}`,
           { cf: { cacheTtl: 900, cacheEverything: true } }
