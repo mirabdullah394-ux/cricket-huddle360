@@ -27,58 +27,74 @@ function getTag(xml, tag) {
   return match ? decodeHTML(match[1]) : "";
 }
 
-async function fetchFeed(query, category) {
-  const urls = [
-    "https://www.bing.com/news/search?q=" + encodeURIComponent(query) + "&format=rss",
-    "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-PK&gl=PK&ceid=PK:en"
-  ];
+const FEEDS = {
+  pakistan: [
+    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" },
+    { url: "https://www.dawn.com/feeds/sport", source: "Dawn" }
+  ],
+  international: [
+    { url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", source: "ESPNcricinfo" },
+    { url: "https://feeds.bbci.co.uk/sport/cricket/rss.xml", source: "BBC Sport" }
+  ],
+  psl: [
+    { url: "https://www.espncricinfo.com/rss/content/story/feeds/7.xml", source: "ESPNcricinfo" },
+    { url: "https://www.dawn.com/feeds/sport", source: "Dawn" }
+  ]
+};
+FEEDS.all = [...FEEDS.pakistan, ...FEEDS.international];
 
-  for (const url of urls) {
-    try {
-      const response = await fetch(url, {
-        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
-      });
-      if (!response.ok) continue;
+async function fetchFeed(feed, category) {
+  try {
+    const response = await fetch(feed.url, {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "application/rss+xml, application/xml, text/xml" }
+    });
+    if (!response.ok) return { articles: [], debug: { source: feed.source, status: response.status, items: 0 } };
 
-      const xml = await response.text();
-      const articles = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
-        .map((match) => {
-          const item = match[1];
-          return {
-            title: getTag(item, "title"),
-            link: getTag(item, "link"),
-            published: getTag(item, "pubDate"),
-            description: getTag(item, "description"),
-            source: getTag(item, "News:Source") || getTag(item, "source"),
-            category
-          };
-        })
-        .filter((item) => item.title && item.link);
+    const xml = await response.text();
+    const articles = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
+      .map((match) => {
+        const item = match[1];
+        return {
+          title: getTag(item, "title"),
+          link: getTag(item, "link") || getTag(item, "guid"),
+          published: getTag(item, "pubDate"),
+          description: getTag(item, "description"),
+          source: feed.source,
+          category
+        };
+      })
+      .filter((item) => item.title && item.link);
 
-      if (articles.length > 0) return articles;
-    } catch (error) {
-      console.error("Feed error:", url, error);
-    }
+    return { articles, debug: { source: feed.source, status: response.status, length: xml.length, items: articles.length } };
+  } catch (error) {
+    return { articles: [], debug: { source: feed.source, status: 0, error: error.message, items: 0 } };
   }
-  return [];
 }
 
 async function getNews(category) {
-  const searches = {
-    pakistan: ["Pakistan cricket"],
-    international: ["International cricket news"],
-    psl: ["Pakistan Super League cricket"],
-    all: ["Pakistan cricket", "International cricket news", "Pakistan Super League cricket"]
-  };
-  const selected = searches[category] || searches.all;
-  const feeds = await Promise.all(selected.map((q) => fetchFeed(q, category)));
+  const feeds = FEEDS[category] || FEEDS.all;
+  const results = await Promise.all(feeds.map((f) => fetchFeed(f, category)));
+  let articles = results.flatMap((r) => r.articles);
+
+  if (category === "psl") {
+    const filtered = articles.filter((a) =>
+      /psl|pakistan super league|lahore qalandars|karachi kings|islamabad united|peshawar zalmi|quetta gladiators|multan sultans/i
+        .test(a.title + " " + a.description)
+    );
+    if (filtered.length > 0) articles = filtered;
+  }
+
   const unique = new Map();
-  feeds.flat().forEach((item) => {
+  articles.forEach((item) => {
     if (!unique.has(item.link)) unique.set(item.link, item);
   });
-  return [...unique.values()]
-    .sort((a, b) => new Date(b.published) - new Date(a.published))
-    .slice(0, 30);
+
+  return {
+    articles: [...unique.values()]
+      .sort((a, b) => new Date(b.published) - new Date(a.published))
+      .slice(0, 30),
+    debug: results.map((r) => r.debug)
+  };
 }
 
 export default {
@@ -95,8 +111,8 @@ export default {
 
     if (path === "/api/news") {
       const category = (url.searchParams.get("category") || "all").toLowerCase();
-      const articles = await getNews(category);
-      return json({ success: articles.length > 0, category, count: articles.length, articles });
+      const { articles, debug } = await getNews(category);
+      return json({ success: articles.length > 0, category, count: articles.length, debug, articles });
     }
 
     if (path === "/") {
