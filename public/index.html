@@ -1577,18 +1577,7 @@ fetch('/api/scores')
       (upcoming.length
         ? `<h3 style="grid-column:1/-1">📅 Upcoming Matches</h3>` +
           upcoming.map(card).join("")
-        : "");
-        : "") +
-      (upcoming.length
-        ? `<h3 style="grid-column:1/-1">📅 Upcoming Matches</h3>` +
-          upcoming.map(card).join("")
-        : "");}
-        </div>
-                <div class="score-note">${esc(m.status || "")}</div>
-        <button class="squad-btn" data-id="${esc(m.id)}" style="margin-top:10px;padding:6px 14px;border-radius:999px;border:1px solid #2e7d32;background:transparent;color:inherit;cursor:pointer">👥 Squads</button>
-        <div class="squad-box" style="display:none;margin-top:10px;text-align:left;font-size:14px"></div>
-      </article>
-    `).join("");
+         : "") ;
     grid.querySelectorAll(".squad-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const box = btn.nextElementSibling;
