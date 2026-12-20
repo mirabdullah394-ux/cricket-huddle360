@@ -1531,16 +1531,17 @@ fetch('/api/scores')
 
     const rank = (m) => (m.matchStarted && !m.matchEnded) ? 0 : (!m.matchStarted ? 1 : 2);
 
-    const picked = matches
-            .filter((m) => big.test(m.name || "") && !/women|u19|under-19/i.test(m.name || ""))
-            .sort((a, b) =>
+      const picked = matches
+      .filter((m) =>
+        (m.teams || []).length === 2 &&
+        m.teams.every((t) => big.test(t)) &&
+        !/women|u19|under-19| a$|lions/i.test(m.name || ""))
+      .sort((a, b) =>
         rank(a) - rank(b) ||
-        (/women|u19|under-19/i.test(a.name) - /women|u19|under-19/i.test(b.name)) ||
         new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
       .slice(0, 6);
 
-        const mens = matches.filter((m) => !/women|u19|under-19/i.test(m.name || ""));
-    const list = picked.length ? picked : mens.slice(0, 6);
+    const list = picked;
 
     const scoreFor = (m, team) => {
             const s = (m.score || []).filter((x) => (x.inning || "").toLowerCase().startsWith(team.toLowerCase())).pop();
