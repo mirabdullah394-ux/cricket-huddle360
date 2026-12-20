@@ -1538,8 +1538,7 @@ fetch('/api/scores')
         !/women|u19|under-19| a$|lions/i.test(m.name || ""))
       .sort((a, b) =>
         rank(a) - rank(b) ||
-        new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
-      .slice(0, 6);
+        new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT)
 
     const list = picked;
 
