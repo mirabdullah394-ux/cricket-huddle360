@@ -1543,7 +1543,7 @@ fetch('/api/scores')
     const list = picked.length ? picked : mens.slice(0, 6);
 
     const scoreFor = (m, team) => {
-      const s = (m.score || []).filter((x) => (x.inning || "").startsWith(team)).pop();
+            const s = (m.score || []).filter((x) => (x.inning || "").toLowerCase().startsWith(team.toLowerCase())).pop();
       return s ? `${s.r}/${s.w} (${s.o} ov)` : "—";
     };
 
