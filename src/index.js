@@ -129,6 +129,18 @@ export default {
       return Response.json([...unique.values()]);
     }
 
-    return env.ASSETS.fetch(request);
+            if (path === "/api/squad") {
+      if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
+      const id = url.searchParams.get("id");
+      if (!id) return new Response("Missing id", { status: 400 });
+
+      const res = await fetch(
+        `https://api.cricapi.com/v1/match_squad?apikey=${env.CRICKET_API_KEY}&id=${id}`,
+        { cf: { cacheTtl: 3600, cacheEverything: true } }
+      );
+      const data = await res.json().catch(() => ({}));
+      if (data.status !== "success") return new Response("Unavailable", { status: 502 });
+      return Response.json(data.data || []);
+    }
   }
 };
