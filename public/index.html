@@ -1538,7 +1538,7 @@ fetch('/api/scores')
         !/women|u19|under-19| a$|lions/i.test(m.name || ""))
       .sort((a, b) =>
         rank(a) - rank(b) ||
-        new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT);
+        new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT));
 
         const live = picked.filter((m) => m.matchStarted).slice(0, 6);
     const upcoming = picked
