@@ -142,7 +142,10 @@ export default {
       if (data.status !== "success") return new Response("Unavailable", { status: 502 });
       return Response.json(data.data || []);
     }
-          return Response.json(data.data || []);
+          return env.ASSETS.fetch(request);
+  }
+};
+
     }
 
     return env.ASSETS.fetch(request);
