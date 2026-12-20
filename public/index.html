@@ -1555,18 +1555,29 @@ fetch('/api/scores')
       (m.matchStarted && !m.matchEnded) ? "🔴 LIVE" :
       (!m.matchStarted ? "Upcoming" : "Result");
 
-        const card = (m) => `
+            const card = (m) => `
       <article class="score-card">
         <div class="score-meta"><span>🏏 ${esc((m.matchType || "cricket").toUpperCase())}</span><span>${badge(m)}</span></div>
         <div class="teams">
           ${(m.teams || []).slice(0, 2).map((t) => `
             <div class="team"><span class="flag">${esc(t.slice(0, 2).toUpperCase())}</span> ${esc(t)}</div>
             <div class="score">${esc(scoreFor(m, t))}</div>
-          `)    `;
+          `).join("")}
+        </div>
+        <div class="score-note">${esc(m.status || "")}</div>
+        <button class="squad-btn" data-id="${esc(m.id)}" style="margin-top:10px;padding:6px 14px;border-radius:999px;border:1px solid #2e7d32;background:#e8f5e9;cursor:pointer;font-weight:600">👥 Squads</button>
+        <div class="squad-box" style="display:none;margin-top:10px;text-align:left;font-size:14px"></div>
+      </article>`;
+
     grid.innerHTML =
       (live.length
         ? `<h3 style="grid-column:1/-1">🔴 Live & Recent</h3>` +
           live.map(card).join("")
+        : "") +
+      (upcoming.length
+        ? `<h3 style="grid-column:1/-1">📅 Upcoming Matches</h3>` +
+          upcoming.map(card).join("")
+        : "");
         : "") +
       (upcoming.length
         ? `<h3 style="grid-column:1/-1">📅 Upcoming Matches</h3>` +
