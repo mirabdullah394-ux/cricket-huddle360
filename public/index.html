@@ -291,7 +291,22 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
-
+.live-strip{display:flex;gap:12px;overflow-x:auto;padding:12px 5%;background:#0b1220;border-bottom:1px solid #1e293b;scrollbar-width:none}
+.live-strip::-webkit-scrollbar{display:none}
+.strip-card{min-width:230px;background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px 14px;color:#e5e7eb}
+.strip-card small{color:#9ca3af}
+.live-dot{color:#ef4444;font-weight:bold}
+.live-score-card{background:linear-gradient(160deg,#14532d,#052e16);border:1px solid #22c55e55;border-radius:20px;padding:24px;color:#fff}
+.live-score-card .top{display:flex;justify-content:space-between;align-items:center}
+.live-score-card .badge{background:#ef4444;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+.live-score-card .team{display:flex;justify-content:space-between;font-size:22px;font-weight:bold;margin:14px 0 4px}
+.live-score-card .team span:last-child{color:#a3e635}
+.live-score-card .meta{color:#d1d5db;font-size:14px}
+.live-score-card .batters{border-top:1px solid #ffffff22;margin-top:16px;padding-top:12px;font-size:14px;line-height:1.8}
+.live-score-card .balls{display:flex;gap:6px;margin-top:12px}
+.live-score-card .ball{width:28px;height:28px;border-radius:50%;background:#1f2937;display:grid;place-items:center;font-size:12px;font-weight:bold}
+.live-score-card .ball.four{background:#a3e635;color:#052e16}
+.live-score-card .ball.wkt{background:#ef4444}
   </style>
 </head>
 <body>
