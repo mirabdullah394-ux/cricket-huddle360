@@ -1540,7 +1540,11 @@ fetch('/api/scores')
         rank(a) - rank(b) ||
         new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT)
 
-    const list = picked;
+        const live = picked.filter((m) => m.matchStarted).slice(0, 6);
+    const upcoming = picked
+      .filter((m) => !m.matchStarted)
+      .sort((a, b) => new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
+      .slice(0, 6);
 
     const scoreFor = (m, team) => {
             const s = (m.score || []).filter((x) => (x.inning || "").toLowerCase().startsWith(team.toLowerCase())).pop();
