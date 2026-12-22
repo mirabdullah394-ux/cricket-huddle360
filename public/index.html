@@ -1702,7 +1702,7 @@ fetch('/api/scores')
     const head = document.querySelector("#scores .section-head p");
     if (head) head.textContent = "Live scores · har 15 minute me update";
 
-    const top = list[0];
+    const top = live[0] || upcoming[0];
     const ticker = document.querySelector(".ticker-text");
     if (top && ticker) {
       ticker.innerHTML = `<b>${badge(top)}</b> ${esc(top.name)} · ${esc(top.status || "")}`;
