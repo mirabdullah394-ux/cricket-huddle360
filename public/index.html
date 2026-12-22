@@ -336,6 +336,16 @@ header{background:#009270 !important;border-bottom:none !important}
 @media(max-width:1000px){.cb-grid{grid-template-columns:1fr}.cb-cards{grid-template-columns:1fr}}
     .hero,.quick-hub{display:none !important}
   </style>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a3d24">
+<link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js");
+  });
+}
+</script>
 </head>
 <body>
   <div class="topline"></div>
