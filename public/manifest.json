@@ -1,0 +1,25 @@
+{
+  "name": "Cricket Huddle360",
+  "short_name": "Huddle360",
+  "description": "Live cricket scores, news, videos and rankings",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07150f",
+  "theme_color": "#0a3d24",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
