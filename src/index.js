@@ -72,7 +72,6 @@ async function fetchFeed(feed, category) {
     category
   };
 })
-      })
       .filter((item) => item.title && item.link);
   } catch (error) {
     console.error("Feed error:", feed.url, error);
