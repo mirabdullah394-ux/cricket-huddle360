@@ -79,16 +79,20 @@ async function fetchFeed(feed, category) {
     return [];
   }
 }
+async function addRelatedImages(articles) {
+  return Promise.all(articles.map(async (article, index) => {
+    if (article.image || index >= 12 || !article.link) return article;
+    try {
       const res = await fetch("https://api.microlink.io?url=" + encodeURIComponent(article.link), {
         cf: { cacheTtl: 3600, cacheEverything: true }
       });
       if (!res.ok) return article;
       const data = await res.json();
       if (data?.data?.image?.url) article.image = data.data.image.url;
+          } catch {}
     return article;
   }));
 }
-
 async function getNews(category) {
   const feeds = FEEDS[category] || FEEDS.all;
   const results = await Promise.all(feeds.map((f) => fetchFeed(f, category)));
