@@ -54,15 +54,25 @@ async function fetchFeed(feed, category) {
     const xml = await response.text();
     return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
       .map((match) => {
-        const item = match[1];
-        return {
-          title: getTag(item, "title"),
-          link: getTag(item, "link") || getTag(item, "guid"),
-          published: getTag(item, "pubDate"),
-          description: getTag(item, "description"),
-          source: feed.source,
-          category
-        };
+      .map((match) => {
+  const item = match[1];
+  const pick = (re) => (item.match(re) || [])[1] || "";
+  const image = (
+    pick(/<media:content[^>]+url=["']([^"']+)["']/i) ||
+    pick(/<media:thumbnail[^>]+url=["']([^"']+)["']/i) ||
+    pick(/<enclosure[^>]+url=["']([^"']+)["']/i) ||
+    pick(/<img[^>]+src=["']([^"']+)["']/i)
+  ).replace(/&amp;/g, "&");
+  return {
+    title: getTag(item, "title"),
+    link: getTag(item, "link") || getTag(item, "guid"),
+    published: getTag(item, "pubDate"),
+    description: getTag(item, "description"),
+    image,
+    source: feed.source,
+    category
+  };
+})
       })
       .filter((item) => item.title && item.link);
   } catch (error) {
