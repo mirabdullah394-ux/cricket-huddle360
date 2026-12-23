@@ -139,7 +139,7 @@ export default {
         { cf: { cacheTtl: 3600, cacheEverything: true } }
       );
       const data = await res.json().catch(() => ({}));
-      if (data.status !== "success") return new Response("Unavailable", { status: 502 });
+      if (data.status !== "success") return Response.json([]);
       return Response.json(data.data || []);
               if (path === "/api/scorecard") {
   if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
