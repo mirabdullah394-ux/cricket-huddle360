@@ -54,7 +54,6 @@ async function fetchFeed(feed, category) {
     const xml = await response.text();
     return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
       .map((match) => {
-      .map((match) => {
   const item = match[1];
   const pick = (re) => (item.match(re) || [])[1] || "";
   const image = (
