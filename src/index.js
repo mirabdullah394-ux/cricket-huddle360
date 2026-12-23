@@ -79,22 +79,12 @@ async function fetchFeed(feed, category) {
     return [];
   }
 }
-async function addRelatedImages(articles) {
-  return Promise.all(articles.map(async (article, index) => {
-    if (article.image || index >= 12 || !article.link) return article;
-    try {
-      const res = await fetch(article.link, {
-        headers: { "User-Agent": "Mozilla/5.0 CricketHuddle360" },
+      const res = await fetch("https://api.microlink.io?url=" + encodeURIComponent(article.link), {
         cf: { cacheTtl: 3600, cacheEverything: true }
       });
       if (!res.ok) return article;
-      const html = await res.text();
-      const match =
-        html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
-        html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
-        html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-      if (match) article.image = match[1].replace(/&amp;/g, "&");
-    } catch {}
+      const data = await res.json();
+      if (data?.data?.image?.url) article.image = data.data.image.url;
     return article;
   }));
 }
