@@ -80,6 +80,25 @@ async function fetchFeed(feed, category) {
     return [];
   }
 }
+async function addRelatedImages(articles) {
+  return Promise.all(articles.map(async (article, index) => {
+    if (article.image || index >= 12 || !article.link) return article;
+    try {
+      const res = await fetch(article.link, {
+        headers: { "User-Agent": "Mozilla/5.0 CricketHuddle360" },
+        cf: { cacheTtl: 3600, cacheEverything: true }
+      });
+      if (!res.ok) return article;
+      const html = await res.text();
+      const match =
+        html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
+        html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+        html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+      if (match) article.image = match[1].replace(/&amp;/g, "&");
+    } catch {}
+    return article;
+  }));
+}
 
 async function getNews(category) {
   const feeds = FEEDS[category] || FEEDS.all;
@@ -99,9 +118,10 @@ async function getNews(category) {
     if (!unique.has(item.link)) unique.set(item.link, item);
   });
 
-  return [...unique.values()]
-    .sort((a, b) => new Date(b.published) - new Date(a.published))
-    .slice(0, 30);
+  const sorted = [...unique.values()]
+  .sort((a, b) => new Date(b.published) - new Date(a.published))
+  .slice(0, 30);
+return addRelatedImages(sorted);
 }
 
 export default {
