@@ -1765,7 +1765,7 @@ if (sc && matches.length) {
 
     const rank = (m) => (m.matchStarted && !m.matchEnded) ? 0 : (!m.matchStarted ? 1 : 2);
 const INTL = /^(pakistan|india|australia|england|new zealand|south africa|sri lanka|bangladesh|west indies|afghanistan|zimbabwe|ireland|netherlands|scotland|nepal|oman|uae|united arab emirates|usa|canada|namibia)$/i;
-const PAKDOM = /lahore|karachi|islamabad|rawalpindi|peshawar|quetta|multan|faisalabad|sialkot|bahawalpur|abbottabad|azad jammu|khyber pakhtunkhwa|balochistan|sindh|punjab|fata|gilgit|shaheens/i;
+const PAKDOM = /lahore|karachi|islamabad|rawalpindi|peshawar|quetta|multan|faisalabad|sialkot|bahawalpur|abbottabad|azad jammu|khyber pakhtunkhwa|balochistan|sindh|central punjab|southern punjab|northern punjab|fata|gilgit|shaheens/i;
 const prio = function(m) {
   var t = m.teams || [];
   if (t.every(function(x) { return INTL.test(x.trim()); })) return 0;
