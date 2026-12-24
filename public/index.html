@@ -1767,7 +1767,7 @@ if (sc && matches.length) {
 const INTL = /^(pakistan|india|australia|england|new zealand|south africa|sri lanka|bangladesh|west indies|afghanistan|zimbabwe|ireland|netherlands|scotland|nepal|oman|uae|united arab emirates|usa|canada|namibia)$/i;
 const PAKDOM = /lahore|karachi|islamabad|rawalpindi|peshawar|quetta|multan|faisalabad|sialkot|bahawalpur|abbottabad|azad jammu|khyber pakhtunkhwa|balochistan|sindh|central punjab|southern punjab|northern punjab|fata|gilgit|shaheens/i;
 const prio = function(m) {
-  var t = m.teams || [];
+  var t = (m.teams || []).map(function(x) { return x.replace(/ women| u19| under-19/gi, ""); });
   if (t.every(function(x) { return INTL.test(x.trim()); })) return 0;
   if (t.some(function(x) { return PAKDOM.test(x); })) return 1;
   if (t.some(function(x) { return INTL.test(x.trim()); })) return 2;
