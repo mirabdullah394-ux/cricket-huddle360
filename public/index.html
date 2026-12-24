@@ -1682,16 +1682,12 @@ fetch('/api/scores')
         }).join('') + '</div>';
     }
 const sc = document.querySelector('#scores .score-grid');
-sc.innerHTML = '<h3 style="grid-column:1/-1">Live & Recent</h3>' + matches.slice(0,6)
-  sc.innerHTML = matches.slice(0,6).map(m => {
-    const scores = (m.score || []).map(s =>
-      `${s.inning}: <strong>${s.r}/${s.w}</strong> (${s.o} ov)`).join('<br>');
-    return `<article class="score-card">
-      <div>${m.matchType || ''}</div>
-      <h3>${m.name}</h3>
-      <p>${scores}</p>
-      <p><em>${m.status}</em></p>
-    </article>`;
+if (sc && matches.length) {
+  sc.innerHTML = matches.slice(0,6).map(function(m) {
+    var scores = (m.score || []).map(function(s) {
+      return s.inning + ': <strong>' + s.r + '/' + s.w + '</strong> (' + s.o + ' ov)';
+    }).join('<br>');
+    return '<article class="score-card"><div>' + (m.matchType || '') + '</div><h3>' + m.name + '</h3><p>' + scores + '</p><p><em>' + m.status + '</em></p></article>';
   }).join('');
 }
     const intl = [...document.querySelectorAll('*')]
