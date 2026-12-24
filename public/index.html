@@ -1682,7 +1682,7 @@ fetch('/api/scores')
         }).join('') + '</div>';
     }
 const sc = document.querySelector('#scores .score-grid');
-if (sc && matches.length) {
+sc.innerHTML = '<h3 style="grid-column:1/-1">Live & Recent</h3>' + matches.slice(0,6)
   sc.innerHTML = matches.slice(0,6).map(m => {
     const scores = (m.score || []).map(s =>
       `${s.inning}: <strong>${s.r}/${s.w}</strong> (${s.o} ov)`).join('<br>');
