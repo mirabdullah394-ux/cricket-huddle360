@@ -1768,8 +1768,7 @@ if (sc && matches.length) {
       const picked = matches
       .filter((m) =>
         (m.teams || []).length === 2 &&
-        m.teams.every((t) => big.test(t)) &&
-        !/women|u19|under-19| a$|lions/i.test(m.name || ""))
+        true)
       .sort((a, b) =>
         rank(a) - rank(b) ||
                 new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT));
