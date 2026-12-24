@@ -1777,7 +1777,7 @@ const prio = function(m) {
       .filter((m) =>
         (m.teams || []).length === 2 &&
         true)
-      .sort((a, b) =>
+      .sort((a, b) => prio(a) - prio(b) || rank(a) - rank(b) ||
         rank(a) - rank(b) ||
                 new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT));
 
