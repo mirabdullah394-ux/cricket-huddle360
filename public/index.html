@@ -1681,7 +1681,19 @@ fetch('/api/scores')
             <em style="color:#9db8a6">${m.status}</em></div>`;
         }).join('') + '</div>';
     }
-
+const sc = document.getElementById('scoreCards');
+if (sc && matches.length) {
+  sc.innerHTML = matches.slice(0,6).map(m => {
+    const scores = (m.score || []).map(s =>
+      `${s.inning}: <strong>${s.r}/${s.w}</strong> (${s.o} ov)`).join('<br>');
+    return `<article class="score-card">
+      <div>${m.matchType || ''}</div>
+      <h3>${m.name}</h3>
+      <p>${scores}</p>
+      <p><em>${m.status}</em></p>
+    </article>`;
+  }).join('');
+}
     const intl = [...document.querySelectorAll('*')]
       .find(el => el.children.length === 0 && el.textContent.includes('Follow the major teams'));
     const upcoming = matches.filter(m => !m.matchStarted).slice(0,3);
