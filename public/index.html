@@ -214,22 +214,23 @@ header { background: #009270 !important; border-bottom: 0 !important; }
 
 
     /* Cricket Huddle360 UI refresh */
-    :root {
-      --bg: #06100d;
-      --panel: #0e1d17;
-      --panel-2: #15291f;
-      --line: rgba(206, 239, 218, .13);
-      --green: #baff45;
-      --orange: #ffad62;
-      --radius: 22px;
-      --shadow: 0 22px 65px rgba(0,0,0,.32);
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 8% 16%, rgba(68,143,83,.12), transparent 28rem),
-        radial-gradient(ellipse at 92% 38%, rgba(186,255,69,.075), transparent 34rem),
-        var(--bg);
-    }
+  :root {
+  --bg: #f2f3f3;
+  --panel: #ffffff;
+  --panel-2: #f8f9f9;
+  --line: rgba(0,0,0,.12);
+  --text: #2b2c2d;
+  --muted: #6c6d6f;
+  --green: #009270;
+  --green-dark: #007a5e;
+  --orange: #d0021b;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+body {
+  background: #f2f3f3;
+  color: #2b2c2d;
+}
     .wrap { width: min(1180px, calc(100% - 44px)); }
     .topline { height: 4px; }
     header { background: rgba(5,15,11,.92); border-bottom-color: rgba(186,255,69,.12); }
