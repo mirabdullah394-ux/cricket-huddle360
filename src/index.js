@@ -129,7 +129,40 @@ export default {
       const articles = await getNews(category);
       return json({ success: articles.length > 0, category, count: articles.length, articles });
     }
-
+if (path === "/api/psl-table") {
+  if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
+  const teams = ["Hyderabad Kingsmen","Islamabad United","Karachi Kings","Lahore Qalandars","Multan Sultans","Peshawar Zalmi","Quetta Gladiators","Rawalpindiz"];
+  const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0 }));
+  const find = n => table.find(t => n && n.toLowerCase().includes(t.name.toLowerCase().split(" ")[0]));
+  try {
+    const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=Pakistan%20Super%20League`, { cf:{ cacheTtl:3600, cacheEverything:true } });
+    const sData = await sRes.json();
+    const series = (sData.data || []).find(s => (s.name || "").includes("2027"));
+    if (series) {
+      const iRes = await fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${series.id}`, { cf:{ cacheTtl:3600, cacheEverything:true } });
+      const iData = await iRes.json();
+      const matches = (iData.data && iData.data.matchList) || [];
+      for (const m of matches) {
+        if (/qualifier|eliminator|final/i.test(m.name || "")) continue;
+        const a = find(m.teams && m.teams[0]), b = find(m.teams && m.teams[1]);
+        if (!a || !b || a === b) continue;
+        const status = (m.status || "").toLowerCase();
+        if (!m.matchEnded) continue;
+        a.p++; b.p++;
+        if (status.includes("no result") || status.includes("abandoned") || status.includes("tied") || status.includes("draw")) {
+          a.nr++; b.nr++; a.pts++; b.pts++;
+        } else {
+          const winner = find(m.status);
+          if (winner === a) { a.w++; b.l++; a.pts += 2; }
+          else if (winner === b) { b.w++; a.l++; b.pts += 2; }
+          else { a.p--; b.p--; }
+        }
+      }
+    }
+  } catch (e) {}
+  table.sort((x,y) => y.pts - x.pts || y.w - x.w || x.name.localeCompare(y.name));
+  return new Response(JSON.stringify({ success:true, table }), { headers:{ ...corsHeaders, "content-type":"application/json", "cache-control":"public, max-age=3600" } });
+}
       if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
