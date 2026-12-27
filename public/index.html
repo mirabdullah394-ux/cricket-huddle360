@@ -1687,6 +1687,36 @@ html body article[class] button{color:#fff!important;-webkit-text-fill-color:#ff
           <aside class="side-column">
             <div class="side-panel" id="players">
               <h3>⭐ Players to follow</h3>
+              <div style="display:flex;gap:6px;margin:10px 0">
+<input id="pq" placeholder="Player name likho" style="flex:1;padding:9px;border-radius:8px;border:1px solid #22314a;background:#0d1522;color:#fff">
+<button onclick="searchPlayers()" style="padding:9px 14px;border:0;border-radius:8px;background:#2ecc71;color:#fff;font-weight:700">Search</button>
+</div>
+<div id="pres"></div>
+<script>
+async function searchPlayers(){
+  const q=document.getElementById('pq').value.trim();
+  const box=document.getElementById('pres');
+  if(!q)return;
+  box.innerHTML='Searching...';
+  const r=await fetch('/api/players?search='+encodeURIComponent(q));
+  const j=await r.json();
+  if(!j.data||!j.data.length){box.innerHTML='Player nahi mila';return;}
+  box.innerHTML=j.data.slice(0,8).map(p=>`<button onclick="showPlayer('${p.id}')" style="display:block;width:100%;text-align:left;margin:5px 0;padding:9px;border-radius:8px;border:1px solid #22314a;background:#141e2e;color:#fff">${p.name} <small>(${p.country||''})</small></button>`).join('');
+}
+async function showPlayer(id){
+  const box=document.getElementById('pres');
+  box.innerHTML='Stats load ho rahe hain...';
+  const r=await fetch('/api/players?id='+encodeURIComponent(id));
+  const j=await r.json();
+  const p=j.data;
+  if(!p){box.innerHTML='Stats nahi mile';return;}
+  let h=`<h4 style="margin:10px 0 4px">${p.name}</h4><p style="margin:0 0 8px">${p.country||''} · ${p.role||''}<br>${p.battingStyle||''}<br>${p.bowlingStyle||''}</p>`;
+  if(p.stats&&p.stats.length){
+    h+='<table style="width:100%;font-size:12px;border-collapse:collapse">'+p.stats.map(s=>`<tr><td style="padding:4px;border-bottom:1px solid #22314a">${s.fn} ${s.matchtype}</td><td style="padding:4px;border-bottom:1px solid #22314a">${s.stat}</td><td style="padding:4px;border-bottom:1px solid #22314a;text-align:right"><b>${s.value}</b></td></tr>`).join('')+'</table>';
+  }
+  box.innerHTML=h;
+}
+</script>
               <div class="player"><div class="player-icon">🏏</div><div><b>Babar Azam</b><small>Batting · Pakistan</small></div></div>
               <div class="player"><div class="player-icon">⚡</div><div><b>Shaheen Afridi</b><small>Bowling · Pakistan</small></div></div>
               <div class="player"><div class="player-icon">🔥</div><div><b>Kusal Mendis</b><small>Batting · Sri Lanka</small></div></div>
