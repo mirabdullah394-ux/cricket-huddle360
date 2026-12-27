@@ -2013,5 +2013,22 @@ const prio = function(m) {
   }
 })();
 </script>
+  <script>
+document.querySelectorAll('nav a, header a').forEach(function(a){
+  a.addEventListener('click', function(){
+    var box = document.getElementById('pq');
+    if(!box) return;
+    var panel = box.closest('aside') || box.closest('section') || box.parentElement;
+    var parts = document.querySelectorAll('main > *, .layout > *, .container > *');
+    if(a.getAttribute('href') === '#players'){
+      parts.forEach(function(el){ if(el !== panel && !el.contains(panel)) el.style.display = 'none'; });
+      panel.style.display = '';
+      window.scrollTo(0,0);
+    } else {
+      parts.forEach(function(el){ el.style.display = ''; });
+    }
+  });
+});
+</script>
 </body>
 </html>
