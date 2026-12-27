@@ -137,7 +137,9 @@ export default {
     ? `https://api.cricapi.com/v1/players_info?apikey=${env.CRICKET_API_KEY}&id=${encodeURIComponent(id)}`
     : `https://api.cricapi.com/v1/players?apikey=${env.CRICKET_API_KEY}&offset=0&search=${encodeURIComponent(search)}`;
   const r = await fetch(target);
-  return json(await r.json());
+const data = await r.json();
+delete data.apikey;
+return json(data);
 }
 if (path === "/api/psl-table") {
   if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
