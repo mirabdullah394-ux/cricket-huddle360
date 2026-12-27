@@ -129,6 +129,16 @@ export default {
       const articles = await getNews(category);
       return json({ success: articles.length > 0, category, count: articles.length, articles });
     }
+    if (path === "/api/players") {
+  if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
+  const search = url.searchParams.get("search") || "";
+  const id = url.searchParams.get("id") || "";
+  const target = id
+    ? `https://api.cricapi.com/v1/players_info?apikey=${env.CRICKET_API_KEY}&id=${encodeURIComponent(id)}`
+    : `https://api.cricapi.com/v1/players?apikey=${env.CRICKET_API_KEY}&offset=0&search=${encodeURIComponent(search)}`;
+  const r = await fetch(target);
+  return json(await r.json());
+}
 if (path === "/api/psl-table") {
   if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
   const teams = ["Hyderabad Kingsmen","Islamabad United","Karachi Kings","Lahore Qalandars","Multan Sultans","Peshawar Zalmi","Quetta Gladiators","Rawalpindiz"];
