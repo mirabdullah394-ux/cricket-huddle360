@@ -1616,8 +1616,9 @@ if ("serviceWorker" in navigator) {
 }
 </style>
         <style>
-html body [class*="score"][class]{background:#1a2638!important;background-image:none!important;color:#f2f5f9!important;-webkit-text-fill-color:#f2f5f9!important}
-html body [class*="score"][class] *{color:#f2f5f9!important;-webkit-text-fill-color:#f2f5f9!important}
+html body .score-card[class] *:not(button){background:transparent!important;background-image:none!important}
+html body .score-card[class] *{color:#f2f5f9!important;-webkit-text-fill-color:#f2f5f9!important}
+html body .score-card[class] button{color:#fff!important;-webkit-text-fill-color:#fff!important}
           </style>
     </section>
 
