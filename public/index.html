@@ -1594,6 +1594,18 @@ if ("serviceWorker" in navigator) {
     <tr><td>7</td><td style="text-align:left">Markhor IT Solutions</td><td>1</td><td>0</td><td>1</td><td>0</td><td>-1.411</td></tr>
     <tr><td>8</td><td style="text-align:left">KRL</td><td>1</td><td>0</td><td>1</td><td>0</td><td>-2.900</td></tr>
   </table>
+    <script>
+fetch('/api/presidents-cup-table').then(r=>r.json()).then(d=>{
+if(!d.table||!d.table.some(t=>t.played>0))return;
+const rows=document.querySelectorAll('#presidents-cup table tr');
+d.table.forEach((t,i)=>{
+const c=rows[i+1].children;
+c[0].textContent=i+1;c[1].textContent=t.team;c[2].textContent=t.played;
+c[3].textContent=t.won;c[4].textContent=t.lost;c[5].textContent=t.points;
+c[6].textContent=(t.nrr>=0?'+':'')+Number(t.nrr).toFixed(3);
+});
+}).catch(()=>{});
+</script>
   </div>
   <p>Next round: 30 December, all matches 9:30 AM PKT</p>
 </section>
