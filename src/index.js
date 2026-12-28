@@ -176,6 +176,39 @@ if (path === "/api/psl-table") {
   return new Response(JSON.stringify({ success:true, table }), { headers:{ ...corsHeaders, "content-type":"application/json", "cache-control":"public, max-age=3600" } });
 }
       if (path === "/api/scores") {
+        if (path === "/api/presidents-cup-table") {
+  if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 500 });
+  const teams = ["Hyderabad Kingsmen Academy","Markhor IT Solutions","State Bank of Pakistan","Ghani","Khan Research Labs","Sui Northern Gas Pipelines Limited","Pakistan Television","Oil & Gas Development Company Limited"];
+  const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0 }));
+  const find = n => table.find(t => n && n.toLowerCase().includes(t.name.toLowerCase().split(" ")[0]));
+  try {
+    const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=President%27s%20Cup`);
+    const sData = await sRes.json();
+    const series = (sData.data || []).find(s => (s.name || "").includes("2026"));
+    if (series) {
+      const iRes = await fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${series.id}`, { cf:{ cacheTtl:300 }});
+      const iData = await iRes.json();
+      const matches = (iData.data && iData.data.matchList) || [];
+      for (const m of matches) {
+        if (/semi|final/i.test(m.name || "")) continue;
+        const a = find(m.teams && m.teams[0]), b = find(m.teams && m.teams[1]);
+        if (!a || !b || a === b) continue;
+        const status = (m.status || "").toLowerCase();
+        if (!m.matchEnded) continue;
+        a.p++; b.p++;
+        if (status.includes("no result") || status.includes("abandoned") || status.includes("tied") || status.includes("draw")) {
+          a.nr++; b.nr++; a.pts++; b.pts++;
+        } else {
+          const winner = findWinner(m.status);
+          if (winner === a) { a.w++; b.l++; a.pts += 2; }
+          else if (winner === b) { b.w++; a.l++; b.pts += 2; }
+        }
+      }
+    }
+  } catch(e) {}
+  table.sort((x,y) => y.pts - x.pts || y.w - x.w);
+  return Response.json({ success:true, table });
+}
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
   const pages = await Promise.all([
