@@ -175,7 +175,7 @@ if (path === "/api/psl-table") {
   table.sort((x,y) => y.pts - x.pts || y.w - x.w || x.name.localeCompare(y.name));
   return new Response(JSON.stringify({ success:true, table }), { headers:{ ...corsHeaders, "content-type":"application/json", "cache-control":"public, max-age=3600" } });
 }
-      if (path === "/api/scores") {
+      if (path === "/api/presidents-cup-table") {
   if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 500 });
   const teams = ["Hyderabad Kingsmen Academy","Markhor IT Solutions","State Bank of Pakistan","Ghani","Khan Research Labs","Sui Northern Gas Pipelines Limited","Pakistan Television","Oil & Gas Development Company Limited"];
   const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0 }));
@@ -208,6 +208,7 @@ if (path === "/api/psl-table") {
   table.sort((x,y) => y.pts - x.pts || y.w - x.w);
   return Response.json({ success:true, table });
 }
+    if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
   const pages = await Promise.all([
