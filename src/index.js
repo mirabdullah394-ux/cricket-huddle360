@@ -181,9 +181,9 @@ if (path === "/api/psl-table") {
   const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0 }));
   const find = n => table.find(t => n && n.toLowerCase().includes(t.name.toLowerCase().split(" ")[0]));
   try {
-    const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=President%27s%20Cup`);
+    const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=President`);
     const sData = await sRes.json();
-    const series = (sData.data || []).find(s => (s.name || "").includes("2026"));
+    const series = (sData.data || []).find(s => (s.name || "").const series = (sData.data || []).find(s => (s.name || "").includes("2026") && (s.name || "").includes("Grade")););
     if (series) {
       const iRes = await fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${series.id}`, { cf:{ cacheTtl:300 }});
       const iData = await iRes.json();
