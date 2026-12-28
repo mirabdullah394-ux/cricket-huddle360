@@ -180,9 +180,11 @@ if (path === "/api/psl-table") {
   const teams = ["Hyderabad Kingsmen Academy","Markhor IT Solutions","State Bank of Pakistan","Ghani","Khan Research Labs","Sui Northern Gas Pipelines Limited","Pakistan Television","Oil & Gas Development Company Limited"];
   const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0 }));
   const find = n => table.find(t => n && n.toLowerCase().includes(t.name.toLowerCase().split(" ")[0]));
+        let debug = "";
   try {
     const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=President`);
     const sData = await sRes.json();
+    debug = (sData.data || []).map(s => s.name).join(" | ");
     const series = (sData.data || []).find(s => (s.name || "").const series = (sData.data || []).find(s => (s.name || "").includes("2026") && (s.name || "").includes("Grade")););
     if (series) {
       const iRes = await fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${series.id}`, { cf:{ cacheTtl:300 }});
@@ -206,7 +208,7 @@ if (path === "/api/psl-table") {
     }
   } catch(e) {}
   table.sort((x,y) => y.pts - x.pts || y.w - x.w);
-  return Response.json({ success:true, table });
+  return Response.json({ success:true, debug, table });
 }
     if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
