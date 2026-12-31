@@ -258,6 +258,29 @@ if (path === "/api/psl-table") {
         .map(s => ({ name: s.name, startDate: s.startDate, matches: s.matches }));
       return Response.json({ total: uniq.length, count2027: list.length, list });
     }
+       if (path === "/api/intl2027") {
+      const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475];
+      const names = ["Pakistan", "India", "Australia", "England", "New Zealand", "South Africa", "Sri Lanka", "Bangladesh", "West Indies", "Afghanistan", "Zimbabwe", "Ireland"];
+      const urls = [
+        ...offsets.map(o => `https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=${o}`),
+        ...names.map(n => `https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&search=${encodeURIComponent(n)}`)
+      ];
+      const pages = await Promise.all(urls.map(u =>
+        fetch(u, { cf:{ cacheTtl:86400 } }).then(r => r.json()).catch(() => ({ data: [] }))
+      ));
+      const allSeries = pages.flatMap(p => p.data || []);
+      const uniqSeries = [...new Map(allSeries.map(s => [s.id, s])).values()]
+        .filter(s => (s.startDate || "").startsWith("2027") || (s.endDate || "").startsWith("2027"))
+        .filter(s => !/women|u19|under-19/i.test(s.name || ""));
+      const infos = await Promise.all(uniqSeries.map(s =>
+        fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${s.id}`, { cf:{ cacheTtl:86400 } })
+          .then(r => r.json()).catch(() => ({ data: {} }))
+      ));
+      const matches = infos.flatMap(i => (i.data && i.data.matchList) || []);
+      const uniqMatches = [...new Map(matches.map(m => [m.id, m])).values()]
+        .sort((a, b) => (a.dateTimeGMT || a.date || "").localeCompare(b.dateTimeGMT || b.date || ""));
+      return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
+    }
     if (path === "/api/series2027") {
       const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475500, 525, 550, 575, 600, 625, 650, 675, 700, 725, 750, 775, 800, 825, 850, 875, 900, 925, 950, 975];
       const pages = await Promise.all(offsets.map(offset =>
