@@ -1915,9 +1915,12 @@ async function showPlayer(id){
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 <script>
-fetch('/api/scores')
-  .then(r => r.json())
-  .then(matches => {
+Promise.all([
+  fetch('/api/scores').then(r => r.json()).catch(() => []),
+  fetch('/api/intl2027').then(r => r.json()).then(j => j.data || []).catch(() => [])
+]).then(([a, b]) => {
+  const seen = new Set();
+  const matches = [...a, ...b].filter(m => !seen.has(m.id) && seen.add(m.id));
     if (!matches.length) return;
     const big = ['Pakistan','India','Australia','England','New Zealand','South Africa','Sri Lanka','Bangladesh','West Indies','Afghanistan'];
     const rank = m => big.some(t => m.name.includes(t)) ? 0 : 1;
