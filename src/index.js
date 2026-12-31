@@ -251,7 +251,7 @@ if (path === "/api/psl-table") {
   const pages = await Promise.all([
   ...[0].map((offset) =>
     `https://api.cricapi.com/v1/currentMatches?apikey=${env.CRICKET_API_KEY}&offset=${offset}`),
-  ...[0].map((offset) =>
+  ...[0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475].map((offset) =>
     `https://api.cricapi.com/v1/matches?apikey=${env.CRICKET_API_KEY}&offset=${offset}`),
 ].map(async (url) => {
   const res = await fetch(url, { cf: { cacheTtl: 900, cacheEverything: true } });
