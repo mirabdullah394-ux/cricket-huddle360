@@ -210,6 +210,41 @@ if (path === "/api/psl-table") {
   table.sort((x,y) => y.pts - x.pts || y.w - x.w);
   return Response.json({ success:true, debug, table });
 }
+      if (path === "/api/psl-table") {
+      const teams = ["Peshawar Zalmi","Islamabad United","Lahore Qalandars","Multan Sultans","Karachi Kings","Quetta Gladiators","Hyderabad Kingsmen","Rawalpindi"];
+      const table = teams.map(name => ({ name, p:0, w:0, l:0, nr:0, pts:0, nrr:"0.000" }));
+      const find = n => table.find(t => n && n.toLowerCase().includes(t.name.split(" ")[0].toLowerCase()));
+      const findWinner = status => table.find(t => status && status.toLowerCase().includes(t.name.split(" ")[0].toLowerCase()));
+      let debug = [];
+      try {
+        const sRes = await fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=0&search=Pakistan Super League`, { cf:{ cacheTtl:3600 } });
+        const sData = await sRes.json();
+        debug = (sData.data || []).map(s => s.name);
+        const series = (sData.data || []).find(s => (s.name || "").includes("2027"));
+        if (series) {
+          const iRes = await fetch(`https://api.cricapi.com/v1/series_info?apikey=${env.CRICKET_API_KEY}&id=${series.id}`, { cf:{ cacheTtl:600 } });
+          const iData = await iRes.json();
+          const matches = (iData.data && iData.data.matchList) || [];
+          for (const m of matches) {
+            if (/semi|final|qualifier|eliminator/i.test(m.name || "")) continue;
+            const a = find(m.teams && m.teams[0]), b = find(m.teams && m.teams[1]);
+            if (!a || !b || a === b) continue;
+            const status = (m.status || "").toLowerCase();
+            if (!m.matchEnded) continue;
+            a.p++; b.p++;
+            if (status.includes("no result") || status.includes("abandoned") || status.includes("tied")) {
+              a.nr++; b.nr++; a.pts++; b.pts++;
+            } else {
+              const winner = findWinner(m.status);
+              if (winner === a) { a.w++; b.l++; a.pts += 2; }
+              else if (winner === b) { b.w++; a.l++; b.pts += 2; }
+            }
+          }
+        }
+      } catch(e) {}
+      table.sort((x,y) => y.pts - x.pts || y.w - x.w);
+      return Response.json({ success:true, debug, table });
+    }  
     if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
