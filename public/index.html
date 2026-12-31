@@ -1089,7 +1089,7 @@ if ("serviceWorker" in navigator) {
             </div>
             <div class="video-info">
               <h3>Cricket Huddle360 video 35</h3>
-              <p>Watch this video from the Cricket Huddle360 channel.</p>
+              <p>Watch this video from the Cricket Huddle360 channel.</p>                              
               <a class="video-link" href="https://youtu.be/doUa6emd4dA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
             </div>
           </article>
@@ -1595,7 +1595,7 @@ if ("serviceWorker" in navigator) {
     <p><strong>Fixtures jald aa rahe hain.</strong> Auction 23 January ko hai, schedule us ke baad announce hoga.</p>
     <h3>Points Table</h3>
     <div style="overflow-x:auto">
-      <table>
+      <table id="pslTable">
         <tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr>
         <tr><td>Peshawar Zalmi</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
         <tr><td>Islamabad United</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
@@ -1606,6 +1606,14 @@ if ("serviceWorker" in navigator) {
         <tr><td>Hyderabad Kingsmen</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
         <tr><td>Rawalpindiz</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr>
       </table>
+      <script>
+fetch('/api/psl-table').then(r => r.json()).then(d => {
+  if (!d.table || !d.table.length) return;
+  document.getElementById('pslTable').innerHTML =
+    '<tr><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr>' +
+    d.table.map(x => '<tr><td>' + x.name + '</td><td>' + x.p + '</td><td>' + x.w + '</td><td>' + x.l + '</td><td>' + x.pts + '</td><td>' + (x.nrr || '0.000') + '</td></tr>').join('');
+}).catch(() => {});
+</script>
     </div>
   </div>
 </section>
