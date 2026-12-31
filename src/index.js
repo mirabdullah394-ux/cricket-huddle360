@@ -245,7 +245,20 @@ if (path === "/api/psl-table") {
       table.sort((x,y) => y.pts - x.pts || y.w - x.w);
       return Response.json({ success:true, debug, table });
     }  
-     if (path === "/api/series2027") {
+        if (path === "/api/seriesSearch") {
+      const names = ["Pakistan", "India", "Australia", "England", "New Zealand", "South Africa", "Sri Lanka", "Bangladesh", "West Indies", "Afghanistan", "Zimbabwe", "Ireland"];
+      const pages = await Promise.all(names.map(n =>
+        fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&search=${encodeURIComponent(n)}`, { cf:{ cacheTtl:86400 } })
+          .then(r => r.json()).catch(() => ({ data: [] }))
+      ));
+      const all = pages.flatMap(p => p.data || []);
+      const uniq = [...new Map(all.map(s => [s.id, s])).values()];
+      const list = uniq
+        .filter(s => (s.startDate || "").startsWith("2027"))
+        .map(s => ({ name: s.name, startDate: s.startDate, matches: s.matches }));
+      return Response.json({ total: uniq.length, count2027: list.length, list });
+    }
+    if (path === "/api/series2027") {
       const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475500, 525, 550, 575, 600, 625, 650, 675, 700, 725, 750, 775, 800, 825, 850, 875, 900, 925, 950, 975];
       const pages = await Promise.all(offsets.map(offset =>
         fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=${offset}`, { cf:{ cacheTtl:86400 } })
