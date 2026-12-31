@@ -245,6 +245,18 @@ if (path === "/api/psl-table") {
       table.sort((x,y) => y.pts - x.pts || y.w - x.w);
       return Response.json({ success:true, debug, table });
     }  
+     if (path === "/api/series2027") {
+      const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475];
+      const pages = await Promise.all(offsets.map(offset =>
+        fetch(`https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=${offset}`, { cf:{ cacheTtl:86400 } })
+          .then(r => r.json()).catch(() => ({ data: [] }))
+      ));
+      const all = pages.flatMap(p => p.data || []);
+      const list = all
+        .filter(s => (s.startDate || "").startsWith("2027") || (s.endDate || "").startsWith("2027"))
+        .map(s => ({ name: s.name, startDate: s.startDate, endDate: s.endDate, matches: s.matches, id: s.id }));
+      return Response.json({ total: all.length, count2027: list.length, list });
+    }
     if (path === "/api/scores") {
       if (!env.CRICKET_API_KEY) return new Response("Key not set", { status: 503 });
 
