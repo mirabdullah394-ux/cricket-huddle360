@@ -281,6 +281,13 @@ if (path === "/api/psl-table") {
         .sort((a, b) => (a.dateTimeGMT || a.date || "").localeCompare(b.dateTimeGMT || b.date || ""));
       return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
     }
+    if (path === "/api/testlive") {
+  const r = await fetch("https://cricketliveapi.com/api/v1/cricket/schedule/international", {
+    headers: { Authorization: "Bearer " + env.CRICKETLIVE_KEY }
+  });
+  const t = await r.text();
+  return new Response(t, { headers: { "content-type": "application/json" } });
+}
     if (path === "/api/series2027") {
       const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475500, 525, 550, 575, 600, 625, 650, 675, 700, 725, 750, 775, 800, 825, 850, 875, 900, 925, 950, 975];
       const pages = await Promise.all(offsets.map(offset =>
