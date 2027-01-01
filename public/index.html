@@ -1952,7 +1952,7 @@ if (sc && matches.length) {
 }
     const intl = [...document.querySelectorAll('*')]
       .find(el => el.children.length === 0 && el.textContent.includes('Follow the major teams'));
-    const upcoming = matches.filter(m => !m.matchStarted).slice(0,3);
+    
    const INTL = ["Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"];
     const upcoming = matches
       .filter(m => !m.matchStarted && m.teams && m.teams.length >= 2 && INTL.includes(m.teams[0]) && INTL.includes(m.teams[1]))
