@@ -2023,10 +2023,12 @@ if (sc && matches.length) {
   const big = /pakistan|india|australia|england|new zealand|south africa|sri lanka|bangladesh|west indies|afghanistan|lahore qalandars|karachi kings|islamabad united|peshawar zalmi|quetta gladiators|multan sultans|hyderabad kingsmen|rawalpindi/i;
 
   try {
-       const [a, b] = await Promise.all([
-      fetch("/api/scores").then(r => r.json()).catch(() => []),
-      fetch("/api/intl2027").then(r => r.json()).catch(() => [])
+     
+          const [a, b] = await Promise.all([
+        fetch("/api/scores").then(r => r.json()).catch(() => []),
+        fetch("/api/intl2027").then(r => r.json()).then(j => j.data || []).catch(() => [])
     ]);
+    
     const seen = new Set();
     const matches = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].filter(m => {
       const k = m.id || (m.name + m.date);
