@@ -2041,7 +2041,8 @@ const prio = function(m) {
       const picked = matches
       .filter((m) =>
         (m.teams || []).length === 2 &&
-        true)
+                  ["Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"].includes(m.teams[0]) &&
+          ["Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"].includes(m.teams[1]))
       .sort((a, b) => prio(a) - prio(b) || rank(a) - rank(b) ||
         rank(a) - rank(b) ||
                 new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT));
