@@ -1917,7 +1917,7 @@ async function showPlayer(id){
 <script>
 Promise.all([
   fetch('/api/scores').then(r => r.json()).catch(() => []),
-  fetch('/api/intl2027').then(r => r.json()).then(j => j.data || []).catch(() => [])
+       fetch("/api/intl2027").then(r => r.json()).then(j => j.data || []).catch(() => [])
 ]).then(([a, b]) => {
   const seen = new Set();
   const matches = [...a, ...b].filter(m => !seen.has(m.id) && seen.add(m.id));
