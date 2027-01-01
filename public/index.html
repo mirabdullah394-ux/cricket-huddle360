@@ -2052,7 +2052,7 @@ const prio = function(m) {
       const picked = matches
       .filter((m) =>
         (m.teams || []).length === 2 &&
-                  ["Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"].includes(m.teams[0]) &&
+                  ["Nepal","Scotland","Netherlands","Namibia","United States","Canada","United Arab Emirates","Oman","Hong Kong","Kenya","Papua New Guinea","Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"].includes(m.teams[0]) &&
           ["Pakistan","India","Australia","England","New Zealand","South Africa","Sri Lanka","Bangladesh","West Indies","Afghanistan","Zimbabwe","Ireland"].includes(m.teams[1]))
       .sort((a, b) => prio(a) - prio(b) || rank(a) - rank(b) ||
         rank(a) - rank(b) ||
