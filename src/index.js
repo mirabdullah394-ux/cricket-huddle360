@@ -281,7 +281,7 @@ if (path === "/api/psl-table") {
         .sort((a, b) => (a.dateTimeGMT || a.date || "").localeCompare(b.dateTimeGMT || b.date || ""));
       return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
     }
-    if (path === "/api/testlive") 
+    if (url.pathname === "/api/testlive") {
     const r = await fetch("https://api.bigballsdata.com/v1/cricket/matches?series=Pakistan&from=2027-01-01&to=2027-01-31&limit=100", {
 headers: { Authorization: "Bearer " + env.BIGBALLS_KEY }
   });
