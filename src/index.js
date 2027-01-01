@@ -282,8 +282,8 @@ if (path === "/api/psl-table") {
       return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
     }
     if (path === "/api/testlive") {
-  const r = await fetch("https://cricketliveapi.com/api/v1/cricket/schedule/international", {
-    headers: { Authorization: "Bearer " + env.CRICKETLIVE_KEY }
+  const r = await fetch("https://api.bigballsdata.com/v1/cricket/matches?limit=100", {
+headers: { Authorization: "Bearer " + env.BIGBALLS_KEY }
   });
   const t = await r.text();
   return new Response(t, { headers: { "content-type": "application/json" } });
