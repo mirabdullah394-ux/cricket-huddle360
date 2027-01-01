@@ -259,7 +259,7 @@ if (path === "/api/psl-table") {
       return Response.json({ total: uniq.length, count2027: list.length, list });
     }
        if (path === "/api/intl2027") {
-      const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475, 500, 525, 550, 575, 600, 625, 650, 675, 700, 725, 750, 775, 800, 825, 850, 875, 900, 925, 950, 975];
+      const offsets = [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 425, 450, 475];
       const names = ["Pakistan","Ireland", "Zimbabwe", "Afghanistan",  "India", "Australia", "England", "New Zealand", "South Africa", "Sri Lanka", "Bangladesh", "West Indies", "Afghanistan", "Zimbabwe", "Ireland"];
       const urls = [
         ...offsets.map(o => `https://api.cricapi.com/v1/series?apikey=${env.CRICKET_API_KEY}&offset=${o}`),
