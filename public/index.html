@@ -2061,7 +2061,7 @@ const prio = function(m) {
         const live = picked.filter((m) => m.matchStarted) .slice(0, 12);
     const upcoming = picked
       .filter((m) => !m.matchStarted)
-      .sort((a, b) => prio(a) - prio(b) || new Date(a.dateTimeGMT) - new Date(b.dateTimeGMT))
+              .sort((a, b) => new Date(a.dateTimeGMT || a.date) - new Date(b.dateTimeGMT || b.date))
       . slice(0, 30);
 
     const scoreFor = (m, team) => {
