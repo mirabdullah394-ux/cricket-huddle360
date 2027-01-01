@@ -282,9 +282,12 @@ if (path === "/api/psl-table") {
       return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
     }
   if (path === "/api/testlive") {
-  const r = await fetch("https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket", {
-    cf: { cacheTtl: 300 }
+  const r = await fetch("https://api.bigballsdata.com/v1/cricket/matches?series=Ireland&status=scheduled&limit=100", {
+    headers: { Authorization: "Bearer " + env.BIGBALLS_KEY }
   });
+  const t = await r.text();
+  return new Response(t, { headers: { "content-type": "application/json" } });
+}
   const t = await r.text();
   return new Response(t, { headers: { "content-type": "application/json" } });
 }
