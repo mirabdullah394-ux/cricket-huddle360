@@ -282,7 +282,7 @@ if (path === "/api/psl-table") {
       return Response.json({ series: uniqSeries.length, total: uniqMatches.length, data: uniqMatches });
     }
     if (path === "/api/testlive") {
-  const r = await fetch("https://api.bigballsdata.com/v1/cricket/matches?series=Ireland%20tour%20of%20Pakistan&limit=100", {
+  const r = await fetch("https://api.bigballsdata.com/v1/cricket/matches?series?limit=100", {
 headers: { Authorization: "Bearer " + env.BIGBALLS_KEY }
   });
   const t = await r.text();
